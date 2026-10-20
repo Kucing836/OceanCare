@@ -6,64 +6,76 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Konten yang bisa digulir -->
-
-    <!-- Navigasi bawah -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#087EAC"
+        app:title="OceanCare"
+        app:titleTextColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <ScrollView
         android:id="@+id/scrollContent"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:clipToPadding="false"
         android:fillViewport="false"
+        android:clipToPadding="false"
         android:paddingBottom="16dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <!-- Header laut -->
-
-            <!-- Menu utama -->
-
-            <!-- Biota unggulan -->
-
-            <!-- Kartu Tahukah Kamu -->
-
-            <!-- Biota favorit -->
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:background="@drawable/img">
+                android:layout_height="180dp"
+                android:background="@drawable/img" />
 
-                <!-- Tambahkan sapaan, notifikasi,
-                     dan kolom pencarian di sini -->
-
-            </FrameLayout>
-
-            <HorizontalScrollView
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:scrollbars="none">
+                android:text="Ensiklopedia Biota Laut"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#087EAC"
+                android:layout_marginTop="16dp" />
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Simple List Item"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="12dp" />
 
-                    <!-- Tambahkan gambar-gambar biota -->
+            <ListView
+                android:id="@+id/listSimple"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:dividerHeight="1dp" />
 
-                </LinearLayout>
-            </HorizontalScrollView>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2. Custom Adapter"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp" />
+
+            <ListView
+                android:id="@+id/listCustom"
+                android:layout_width="match_parent"
+                android:layout_height="320dp"
+                android:dividerHeight="1dp" />
 
         </LinearLayout>
     </ScrollView>
@@ -74,25 +86,12 @@
         android:layout_height="68dp"
         android:orientation="horizontal"
         android:gravity="center"
-
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Tambahkan lima tombol navigasi -->
+        <!-- Navigasi yang sudah kamu buat bisa ditambahkan di sini -->
 
     </LinearLayout>
-
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        android:layout_width="0dp"
-        android:layout_height="?attr/actionBarSize"
-        android:background="#087EAC"
-        app:title="Detail"
-        app:titleTextColor="@android:color/white"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

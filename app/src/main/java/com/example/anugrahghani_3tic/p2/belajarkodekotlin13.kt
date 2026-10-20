@@ -1,4 +1,4 @@
-package com.example.anugrahghani_3tic
+package com.example.anugrahghani_3tic.p2
 fun main() {
     println("Contoh fungsi Rekursive 1")
     fungsiRekursive1()

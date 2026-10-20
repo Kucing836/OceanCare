@@ -1,4 +1,4 @@
-package com.example.anugrahghani_3tic
+package com.example.anugrahghani_3tic.p2
 fun main() {
     for (nilai in 15..25) {
         print(" $nilai")

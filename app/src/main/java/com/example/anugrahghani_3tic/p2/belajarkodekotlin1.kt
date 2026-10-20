@@ -1,4 +1,4 @@
-package com.example.anugrahghani_3tic
+package com.example.anugrahghani_3tic.p2
 fun main() {
     val cobaArray = arrayOf("Silahkan", "Tuliskan", "Apa", "Saja")
     println("Data cobaArray Index 0 : [${cobaArray[0]}]")

@@ -1,4 +1,4 @@
-package com.example.anugrahghani_3tic
+package com.example.anugrahghani_3tic.p2
 fun main() {
     val jumlah = { nilai1: Int, nilai2: Int -> nilai1 + nilai2 }
     println("Hasil dari 10 + 3 = ${jumlah(10, 3)}")

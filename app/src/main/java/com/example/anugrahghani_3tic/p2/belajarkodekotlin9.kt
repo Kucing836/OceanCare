@@ -1,4 +1,4 @@
-package com.example.anugrahghani_3tic
+package com.example.anugrahghani_3tic.p2
 fun main() {
     for (n in 1..10) {
         println("Sebelum break, Nilai: $n")

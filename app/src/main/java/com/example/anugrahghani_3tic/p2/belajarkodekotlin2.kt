@@ -1,4 +1,4 @@
-package com.example.anugrahghani_3tic
+package com.example.anugrahghani_3tic.p2
 fun main() {
     val kataMutable: MutableList<String> = mutableListOf("Hai", "Halo", "Aloha")
     println("List yang menggunakan Mutable" + kataMutable)

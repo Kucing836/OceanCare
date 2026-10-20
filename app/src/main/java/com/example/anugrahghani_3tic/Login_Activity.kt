@@ -1,4 +1,3 @@
-
 package com.example.anugrahghani_3tic
 
 import android.content.Intent
@@ -27,7 +26,8 @@ class Login_Activity : AppCompatActivity() {
         val isLogin = sharedPref.getBoolean("isLogin", false)
 
         if (isLogin) {
-            startActivity(Intent(this, MainActivity::class.java))
+            val intent = Intent(this, BaseActivity::class.java)
+            startActivity(intent)
             finish()
             return
         }
@@ -46,7 +46,7 @@ class Login_Activity : AppCompatActivity() {
                     .putString("username", username)
                     .apply()
 
-                startActivity(Intent(this, MainActivity::class.java))
+                startActivity(Intent(this, BaseActivity::class.java))
                 finish()
 
             } else {
