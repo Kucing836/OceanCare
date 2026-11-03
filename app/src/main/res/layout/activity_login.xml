@@ -6,64 +6,153 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg3"
-    tools:context=".Login_Activity"
-    >
+    tools:context=".Login_Activity">
 
-    <EditText
-        android:id="@+id/edtUsername"
+    <!-- Garis bantu horizontal agar form rata dan responsif -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideStart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="296dp"
-        android:ems="10"
-        android:hint="Masukan Username"
-        android:inputType="text"
-        android:fontFamily="@font/poppins_black"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.541"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imageView" />
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.08" />
 
-    <EditText
-        android:id="@+id/edtPassword"
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideEnd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:ems="10"
-        android:hint="Masukan Password"
-        android:fontFamily="@font/poppins_black"
-        android:inputType="textPassword"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.541"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edtUsername"
-        app:layout_constraintVertical_bias="0.099" />
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.92" />
 
+    <!-- Logo OceanCare -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="48dp"
+        android:contentDescription="Logo OceanCare"
+        android:scaleType="fitCenter"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintHeight_percent="0.42"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/chatgpt_image_oct_7__2026__02_04_25_pm" />
+
+    <!-- Username / Email -->
+    <LinearLayout
+        android:id="@+id/layoutUsername"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Ikon pengguna"
+            app:tint="#00336C"
+            app:srcCompat="@drawable/ic_person" />
+
+        <EditText
+            android:id="@+id/edtUsername"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:fontFamily="@font/baloo2"
+            android:hint="Username / Email"
+            android:importantForAutofill="no"
+            android:inputType="textEmailAddress"
+            android:maxLines="1"
+            android:textColor="#00336C"
+            android:textColorHint="#00336C"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Password -->
+    <LinearLayout
+        android:id="@+id/layoutPassword"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_input"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/layoutUsername">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Ikon kunci"
+            app:tint="#00336C"
+            app:srcCompat="@drawable/ic_lock" />
+
+        <EditText
+            android:id="@+id/edtPassword"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:fontFamily="@font/baloo2"
+            android:hint="Password"
+            android:importantForAutofill="no"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:textColor="#00336C"
+            android:textColorHint="#00336C"
+            android:textSize="14sp" />
+
+        <ImageView
+            android:id="@+id/imgTogglePassword"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Tampilkan password"
+            app:tint="#00B4D8"
+            app:srcCompat="@drawable/ic_eye" />
+    </LinearLayout>
+
+    <!-- Tombol Login -->
     <Button
         android:id="@+id/btnLogin"
-        android:layout_width="364dp"
-        android:layout_height="46dp"
-        android:backgroundTint="#00336C"
-        android:text="Masuk"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_button_login"
+        android:fontFamily="@font/baloo2"
+        android:stateListAnimator="@null"
+        android:text="Login"
+        android:textAllCaps="false"
         android:textColor="@color/white"
-        android:fontFamily="@font/poppins_black"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.489"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/edtPassword"
-        app:layout_constraintVertical_bias="0.194" />
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/layoutPassword" />
 
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="307dp"
-        android:layout_height="318dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+    <!-- Teks daftar -->
+    <TextView
+        android:id="@+id/tvDaftar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/baloo2"
+        android:text="Belum punya akun? Daftar"
+        android:textColor="@color/white"
+        android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.57"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.179"
-        app:srcCompat="@drawable/chatgpt_image_oct_7__2026__02_04_25_pm" />
+        app:layout_constraintTop_toBottomOf="@id/btnLogin" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

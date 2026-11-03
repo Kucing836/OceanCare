@@ -38,7 +38,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
-                android:background="@drawable/img" />
+                android:background="@drawable/bg_home_header" />
 
             <TextView
                 android:layout_width="match_parent"

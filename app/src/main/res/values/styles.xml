@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Style untuk chip kategori Ensiklopedia -->
+    <style name="ChipKategori" parent="Widget.MaterialComponents.Chip.Choice">
+        <item name="chipBackgroundColor">@color/chip_bg_color</item>
+        <item name="android:textColor">@color/chip_text_color</item>
+        <item name="android:fontFamily">@font/poppins_black</item>
+        <item name="android:textSize">12sp</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">false</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="rippleColor">#3300336C</item>
+    </style>
+
+</resources>

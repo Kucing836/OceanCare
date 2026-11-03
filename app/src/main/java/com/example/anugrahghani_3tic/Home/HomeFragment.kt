@@ -1,4 +1,3 @@
-
 package com.example.anugrahghani_3tic.Home
 
 import android.content.Context
@@ -7,100 +6,56 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.example.anugrahghani_3tic.Login_Activity
+import com.example.anugrahghani_3tic.Ensiklopedia.EnsiklopediaFragment
 import com.example.anugrahghani_3tic.R
-import com.example.anugrahghani_3tic.databinding.FragmentHomeBinding
-import com.google.android.material.snackbar.Snackbar
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+
 
 class HomeFragment : Fragment() {
 
-    private var _binding: FragmentHomeBinding? = null
-    private val binding get() = _binding!!
-
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentHomeBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View = inflater.inflate(R.layout.fragment_home, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity)
-            .setSupportActionBar(binding.toolbar)
-
-        (requireActivity() as AppCompatActivity)
-            .supportActionBar?.title = "Home"
-
-        binding.btnKembali.setOnClickListener {
-            requireActivity().finish()
+        view.findViewById<ImageView>(R.id.menuEnsiklopedia).setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, EnsiklopediaFragment())
+                .addToBackStack(null)
+                .commit()
         }
-
-        binding.snackbar.setOnClickListener {
-            Snackbar.make(
-                binding.root,
-                "Ini adalah Snackbar",
-                Snackbar.LENGTH_SHORT
-            ).setAction("Tutup", null).show()
+        view.findViewById<ImageView>(R.id.menuEdukasi).setOnClickListener {
+            // buka Edukasi
         }
-
-        binding.allert.setOnClickListener {
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Konfirmasi")
-                .setMessage("Apakah Anda yakin ingin melanjutkan?")
-                .setPositiveButton("Ya", null)
-                .setNegativeButton("Batal", null)
-                .show()
+        view.findViewById<ImageView>(R.id.menuKuis).setOnClickListener {
+            // buka Kuis
         }
+        val rvFavorit = view.findViewById<RecyclerView>(R.id.rvFavorit)
 
-        binding.btn5.setOnClickListener {
-            val intent = Intent(
-                requireContext(),
-                DetailActivity::class.java
-            )
-            startActivity(intent)
-        }
+        val daftarBiota = listOf(
+            BiotaFavorite("Ikan Badut", R.drawable.badut),
+            BiotaFavorite("Ubur-ubur", R.drawable.kat_ubur),
+            BiotaFavorite("Penyu", R.drawable.kat_reptil)
+        )
 
-        binding.btnLogout.setOnClickListener {
-            AlertDialog.Builder(requireContext())
-                .setTitle("Logout")
-                .setMessage("Apakah Anda yakin ingin keluar?")
-                .setPositiveButton("Ya") { dialog, _ ->
-                    requireContext()
-                        .getSharedPreferences(
-                            "user_pref",
-                            Context.MODE_PRIVATE
-                        )
-                        .edit()
-                        .clear()
-                        .apply()
+        rvFavorit.layoutManager = LinearLayoutManager(
+            requireContext(),
+            LinearLayoutManager.HORIZONTAL,
+            false
+        )
 
-                    dialog.dismiss()
+        rvFavorit.adapter = BiotaFavoriteAdapter(daftarBiota)
 
-                    val intent = Intent(
-                        requireContext(),
-                        Login_Activity::class.java
-                    ).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                                Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    }
 
-                    startActivity(intent)
-                }
-                .setNegativeButton("Batal", null)
-                .show()
-        }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+        // Nama pengguna dari data register
+        val pref = requireContext().getSharedPreferences("oceancare_user", Context.MODE_PRIVATE)
+        val nama = pref.getString("nama", "User")
+        view.findViewById<TextView>(R.id.tvGreeting).text = "Halo, $nama!"
     }
 }

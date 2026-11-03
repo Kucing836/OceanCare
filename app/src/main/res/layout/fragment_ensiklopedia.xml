@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg3"
+    tools:context=".Ensiklopedia.EnsiklopediaFragment">
+
+    <!-- Tombol kembali -->
+    <ImageView
+        android:id="@+id/btnBack"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="28dp"
+        android:contentDescription="Kembali"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="#00336C" />
+
+    <!-- Judul -->
+    <TextView
+        android:id="@+id/tvJudul"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_black"
+        android:text="Ensiklopedia"
+        android:textColor="#00336C"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnBack" />
+
+    <!-- Filter kategori -->
+    <HorizontalScrollView
+        android:id="@+id/scrollKategori"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:scrollbars="none"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnBack">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupKategori"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="8dp"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSemua"
+                style="@style/ChipKategori"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Semua" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipIkan"
+                style="@style/ChipKategori"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ikan" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipUbur"
+                style="@style/ChipKategori"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ubur - ubur" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMamalia"
+                style="@style/ChipKategori"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mamalia Laut" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTerumbu"
+                style="@style/ChipKategori"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Terumbu Karang" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipArthropoda"
+                style="@style/ChipKategori"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Arthropoda" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipReptil"
+                style="@style/ChipKategori"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reptil Laut" />
+
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- Daftar kategori (2 kolom) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvKategori"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="96dp"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/scrollKategori"
+        app:spanCount="2"
+        tools:itemCount="6"
+        tools:listitem="@layout/item_kategori_biota" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

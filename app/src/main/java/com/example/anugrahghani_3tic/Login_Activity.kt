@@ -2,63 +2,110 @@ package com.example.anugrahghani_3tic
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
+import android.text.InputType
+import android.graphics.Typeface
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
+import android.text.style.StyleSpan
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.anugrahghani_3tic.databinding.ActivityLoginBinding
 
 class Login_Activity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityLoginBinding
+    private lateinit var edtUsername: EditText
+    private lateinit var edtPassword: EditText
+    private lateinit var btnLogin: Button
+    private lateinit var tvDaftar: TextView
+    private lateinit var imgTogglePassword: ImageView
+
+    private var passVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_login)
 
-        binding = ActivityLoginBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        edtUsername = findViewById(R.id.edtUsername)
+        edtPassword = findViewById(R.id.edtPassword)
+        btnLogin = findViewById(R.id.btnLogin)
+        tvDaftar = findViewById(R.id.tvDaftar)
+        imgTogglePassword = findViewById(R.id.imgTogglePassword)
 
-        // Mengakses SharedPreferences
-        val sharedPref = getSharedPreferences(
-            "user_pref",
-            MODE_PRIVATE
+        // Ikon mata: tampil / sembunyikan password
+        imgTogglePassword.setOnClickListener {
+            passVisible = !passVisible
+            edtPassword.inputType = if (passVisible)
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            else
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            edtPassword.setSelection(edtPassword.text.length)
+        }
+
+        btnLogin.setOnClickListener { prosesLogin() }
+
+        // Kata "Daftar" bisa diklik -> pindah ke halaman Register
+        setupLinkDaftar()
+    }
+
+    private fun setupLinkDaftar() {
+        val teks = "Belum punya akun? Daftar"
+        val kataLink = "Daftar"
+        val mulai = teks.indexOf(kataLink)
+        val akhir = mulai + kataLink.length
+
+        val spannable = SpannableString(teks)
+
+        // Bagian "Daftar" bisa diklik
+        spannable.setSpan(object : ClickableSpan() {
+            override fun onClick(widget: View) {
+                startActivity(Intent(this@Login_Activity, Register_Activity::class.java))
+            }
+
+            override fun updateDrawState(ds: TextPaint) {
+                ds.isUnderlineText = false      // tanpa garis bawah
+                ds.color = android.graphics.Color.WHITE
+            }
+        }, mulai, akhir, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+
+        // Bagian "Daftar" ditebalkan seperti di desain
+        spannable.setSpan(
+            StyleSpan(Typeface.BOLD), mulai, akhir, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
 
-        // Memeriksa status login
-        val isLogin = sharedPref.getBoolean("isLogin", false)
+        tvDaftar.text = spannable
+        tvDaftar.movementMethod = LinkMovementMethod.getInstance()
+        tvDaftar.highlightColor = android.graphics.Color.TRANSPARENT
+    }
 
-        if (isLogin) {
-            val intent = Intent(this, BaseActivity::class.java)
-            startActivity(intent)
-            finish()
+    private fun prosesLogin() {
+        val input = edtUsername.text.toString().trim()
+        val pass = edtPassword.text.toString()
+
+        if (input.isEmpty() || pass.isEmpty()) {
+            Toast.makeText(this, "Username/Email dan password wajib diisi", Toast.LENGTH_SHORT).show()
             return
         }
 
-        // Proses login
-        binding.btnLogin.setOnClickListener {
+        // Cocokkan dengan data yang disimpan saat register
+        val pref = getSharedPreferences("oceancare_user", MODE_PRIVATE)
+        val savedUsername = pref.getString("username", null)
+        val savedEmail = pref.getString("email", null)
+        val savedPass = pref.getString("password", null)
 
-            val username = binding.edtUsername.text.toString().trim()
-            val password = binding.edtPassword.text.toString()
+        val cocok = (input == savedUsername || input == savedEmail) && pass == savedPass
 
-            if (username.isNotEmpty() && username == password) {
-
-                // Menyimpan status login
-                sharedPref.edit()
-                    .putBoolean("isLogin", true)
-                    .putString("username", username)
-                    .apply()
-
-                startActivity(Intent(this, BaseActivity::class.java))
-                finish()
-
-            } else {
-
-                AlertDialog.Builder(this)
-                    .setTitle("Login Gagal")
-                    .setMessage("Silakan coba lagi.")
-                    .setPositiveButton("OK") { dialog, _ ->
-                        dialog.dismiss()
-                    }
-                    .show()
-            }
+        if (cocok) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        } else {
+            Toast.makeText(this, "Username/Email atau password salah", Toast.LENGTH_SHORT).show()
         }
     }
 }

@@ -2,18 +2,18 @@ package com.example.anugrahghani_3tic
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.anugrahghani_3tic.Home.DetailActivity
+import androidx.fragment.app.Fragment
+import com.example.anugrahghani_3tic.Home.HomeFragment // sesuaikan jika HomeFragment ada di package lain
 import com.example.anugrahghani_3tic.databinding.ActivityMainBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity() {
+
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,71 +23,67 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
 
-        val nama = intent.getStringExtra("nama")
-        val umur = intent.getIntExtra("umur", 0)
+        // Tampilkan Home saat pertama kali dibuka (tidak diulang saat layar diputar)
+        if (savedInstanceState == null) {
+            tampilkanFragment(HomeFragment())
+        }
 
-        Log.w("Hasil", "nama : $nama umur : $umur",)
-        binding.btnKembali.setOnClickListener {
-//            val intent = Intent(this@MainActivity, Login_Activity::class.java)
-//            startActivity(intent)
+        setupNavigasiBawah()
+    }
 
-            finish()
+    /** Ganti fragment yang tampil di wadah. */
+    fun tampilkanFragment(fragment: Fragment, simpanKeBackStack: Boolean = false) {
+        val transaksi = supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+        if (simpanKeBackStack) transaksi.addToBackStack(null)
+        transaksi.commit()
+    }
+
+    private fun setupNavigasiBawah() {
+        binding.navHome.setOnClickListener {
+            // kembali ke Home dan bersihkan tumpukan halaman
+            supportFragmentManager.popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+            tampilkanFragment(HomeFragment())
+        }
+
+        binding.navFavorit.setOnClickListener {
+            // tampilkanFragment(FavoritFragment())  <- aktifkan setelah FavoritFragment dibuat
+            Toast.makeText(this, "Favorit (segera dibuat)", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.navTambah.setOnClickListener {
+            Toast.makeText(this, "Tambah (segera dibuat)", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.navProfil.setOnClickListener {
+            // tampilkanFragment(ProfilFragment())  <- aktifkan setelah ProfilFragment dibuat
+            Toast.makeText(this, "Profil (segera dibuat)", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.navPengaturan.setOnClickListener {
+            // Sementara: ikon pengaturan menampilkan dialog logout
+            tampilkanDialogLogout()
+        }
+    }
+
+    private fun tampilkanDialogLogout() {
+        AlertDialog.Builder(this)
+            .setTitle("Logout")
+            .setMessage("Apakah Anda yakin ingin keluar?")
+            .setPositiveButton("Ya") { dialog, _ ->
+                // Catatan: JANGAN hapus data akun ("oceancare_user"), nanti tidak bisa login lagi.
+                getSharedPreferences("user_pref", MODE_PRIVATE).edit().clear().apply()
+                dialog.dismiss()
+                startActivity(Intent(this, Login_Activity::class.java))
+                finish()
             }
-
-        binding.textView.text=nama
-
-        binding.snackbar.setOnClickListener {
-            Snackbar.make(binding.root, "Ini adalah Snackbar", Snackbar.LENGTH_SHORT)
-                .setAction("Tutup"){
-                    Log.e("Info Snackbar","Snackbar ditutup")
-                }
-                .show()
-        }
-        binding.allert.setOnClickListener {
-            MaterialAlertDialogBuilder(this)
-                .setTitle("Konfirmasi")
-                .setMessage("Apakah Anda yakin ingin melanjutkan?")
-                .setPositiveButton("Ya") { dialog, _ ->
-
-                    dialog.dismiss()
-                    Log.e("Info Dialog","Anda memilih Ya!")
-                }
-                .setNegativeButton("Batal") { dialog, _ ->
-
-                    dialog.dismiss()
-                    Log.e("Info Dialog","Anda memilih Tidak!")
-                }
-                .show()
-        }
-        binding.btn5.setOnClickListener {
-            val intent = Intent(this@MainActivity, DetailActivity::class.java)
-            startActivity(intent)
-
-        }
-
-        binding.btnLogout.setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle("Logout")
-                .setMessage("Apakah Anda yakin ingin keluar?")
-                .setPositiveButton("Ya") { dialog, _ ->
-                    val editor = sharedPref.edit()
-                    editor.clear()
-                    editor.apply()
-                    dialog.dismiss()
-                    startActivity(Intent(this, Login_Activity::class.java))
-                    finish()
-                }
-                .setNegativeButton("Batal") { dialog, _ -> dialog.dismiss() }
-                .show()
-        }
-
-
+            .setNegativeButton("Batal") { dialog, _ -> dialog.dismiss() }
+            .show()
     }
 }
