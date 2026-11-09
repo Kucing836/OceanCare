@@ -10,6 +10,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.anugrahghani_3tic.Home.HomeFragment // sesuaikan jika HomeFragment ada di package lain
+import com.example.anugrahghani_3tic.Favorite.FavoriteFragment
+import com.example.anugrahghani_3tic.Profile.ProfileFragment
 import com.example.anugrahghani_3tic.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -53,8 +55,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.navFavorit.setOnClickListener {
-            // tampilkanFragment(FavoritFragment())  <- aktifkan setelah FavoritFragment dibuat
-            Toast.makeText(this, "Favorit (segera dibuat)", Toast.LENGTH_SHORT).show()
+            tampilkanFragment(FavoriteFragment())
         }
 
         binding.navTambah.setOnClickListener {
@@ -62,8 +63,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.navProfil.setOnClickListener {
-            // tampilkanFragment(ProfilFragment())  <- aktifkan setelah ProfilFragment dibuat
-            Toast.makeText(this, "Profil (segera dibuat)", Toast.LENGTH_SHORT).show()
+            tampilkanFragment(ProfileFragment())
         }
 
         binding.navPengaturan.setOnClickListener {

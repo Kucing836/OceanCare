@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Header bergelombang: dua lapis gelombang biru (belakang lebih muda, depan lebih tua) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="180dp"
+    android:viewportWidth="360"
+    android:viewportHeight="180">
+
+    <!-- Gelombang belakang -->
+    <path
+        android:fillColor="#7FD6F2"
+        android:pathData="M0,0 H360 V150 C300,185 240,120 180,150 C120,180 60,125 0,155 Z" />
+
+    <!-- Gelombang depan -->
+    <path
+        android:fillColor="#1C8FD6"
+        android:pathData="M0,0 H360 V125 C300,160 240,95 180,125 C120,155 60,100 0,130 Z" />
+</vector>

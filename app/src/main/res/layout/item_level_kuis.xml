@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="6dp"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <!-- Lingkaran level -->
+    <FrameLayout
+        android:id="@+id/frameLevel"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_level_circle">
+
+        <TextView
+            android:id="@+id/tvNomorLevel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fontFamily="@font/poppins_black"
+            android:gravity="center"
+            android:textColor="#00336C"
+            android:textSize="26sp"
+            tools:text="1" />
+
+        <ImageView
+            android:id="@+id/imgGembok"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="center"
+            android:contentDescription="Level terkunci"
+            android:src="@drawable/ic_gembok"
+            android:visibility="gone"
+            app:tint="#0A6FA8"
+            xmlns:app="http://schemas.android.com/apk/res-auto" />
+    </FrameLayout>
+
+    <!-- Bintang di bawah lingkaran -->
+    <TextView
+        android:id="@+id/tvBintang"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-14dp"
+        android:textSize="20sp"
+        tools:text="★★★" />
+</LinearLayout>

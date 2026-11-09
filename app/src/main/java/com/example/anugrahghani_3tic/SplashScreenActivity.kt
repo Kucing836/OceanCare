@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.anugrahghani_3tic.Tutorial.TutorialActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -23,7 +24,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
         // Kode ini harus selalu dipanggil saat butuh akses "user_pref"
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-// Kondisi jika isLogin bernilai true
+        // Kondisi jika isLogin bernilai true
         val isLogin = sharedPref.getBoolean("isLogin", false)
         if (isLogin) {
             startActivity(Intent(this, MainActivity::class.java))
@@ -33,7 +34,9 @@ class SplashScreenActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             delay(2000) // simulasi pengambilan data selama 2 detik
-            val intent = Intent(this@SplashScreenActivity, Login_Activity::class.java)
+            // sebelumnya:
+            // val intent = Intent(this@SplashScreenActivity, Login_Activity::class.java)
+            val intent = Intent(this@SplashScreenActivity, TutorialActivity::class.java)
             startActivity(intent)
             finish()
         }
