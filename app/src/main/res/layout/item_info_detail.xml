@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- Ikon bulat di kiri -->
+    <ImageView
+        android:id="@+id/imgIkon"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_icon_circle"
+        android:contentDescription="Ikon"
+        android:padding="14dp"
+        tools:src="@drawable/ic_info" />
+
+    <!-- Kotak judul + isi di kanan -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_info_box"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:id="@+id/tvJudul"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_black"
+            android:textColor="#00336C"
+            android:textSize="13sp"
+            tools:text="Habitat" />
+
+        <TextView
+            android:id="@+id/tvIsi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/baloo2"
+            android:textColor="#00336C"
+            android:textSize="11sp"
+            tools:text="blablablabla" />
+    </LinearLayout>
+</LinearLayout>

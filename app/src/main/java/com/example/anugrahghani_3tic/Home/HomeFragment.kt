@@ -9,10 +9,10 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import com.example.anugrahghani_3tic.Edukasi.EdukasiFragment
 import com.example.anugrahghani_3tic.Ensiklopedia.EnsiklopediaFragment
+import com.example.anugrahghani_3tic.Kuis.KuisFragment
 import com.example.anugrahghani_3tic.R
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 
 
 class HomeFragment : Fragment() {
@@ -24,34 +24,42 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Menu Ensiklopedia
         view.findViewById<ImageView>(R.id.menuEnsiklopedia).setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fragmentContainer, EnsiklopediaFragment())
                 .addToBackStack(null)
                 .commit()
         }
+
+        // Menu Edukasi
         view.findViewById<ImageView>(R.id.menuEdukasi).setOnClickListener {
-            // buka Edukasi
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, EdukasiFragment())
+                .addToBackStack(null)
+                .commit()
         }
+
+        // Menu Kuis
         view.findViewById<ImageView>(R.id.menuKuis).setOnClickListener {
-            // buka Kuis
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, KuisFragment())
+                .addToBackStack(null)
+                .commit()
         }
-        val rvFavorit = view.findViewById<RecyclerView>(R.id.rvFavorit)
 
-        val daftarBiota = listOf(
-            BiotaFavorite("Ikan Badut", R.drawable.badut),
-            BiotaFavorite("Ubur-ubur", R.drawable.kat_ubur),
-            BiotaFavorite("Penyu", R.drawable.kat_reptil)
-        )
-
-        rvFavorit.layoutManager = LinearLayoutManager(
-            requireContext(),
-            LinearLayoutManager.HORIZONTAL,
-            false
-        )
-
-        rvFavorit.adapter = BiotaFavoriteAdapter(daftarBiota)
-
+        // "Lihat Detail" pada kartu Biota Unggulan -> halaman Detail
+        val bukaDetail = View.OnClickListener {
+            val intent = Intent(requireContext(), DetailActivity::class.java).apply {
+                putExtra("nama", "Penyu Hijau")
+                putExtra("latin", "Chelonia Mydas")
+                putExtra("status", "Endangered")
+                putExtra("gambar", R.drawable.img_biota_unggulan)
+            }
+            startActivity(intent)
+        }
+        view.findViewById<TextView>(R.id.btnLihatDetail).setOnClickListener(bukaDetail)
+        view.findViewById<View>(R.id.cardUnggulan).setOnClickListener(bukaDetail)
 
         // Nama pengguna dari data register
         val pref = requireContext().getSharedPreferences("oceancare_user", Context.MODE_PRIVATE)
