@@ -31,7 +31,7 @@ class BiotaAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = data[position]
-        holder.img.setImageResource(item.gambar)
+        holder.img.setImageResource(item.gambarRes(holder.itemView.context))
         holder.nama.text = item.nama
         holder.latin.text = item.latin
         holder.status.text = item.status

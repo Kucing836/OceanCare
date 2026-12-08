@@ -8,14 +8,19 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
+import com.example.anugrahghani_3tic.Api.ApiClient
+import com.example.anugrahghani_3tic.Api.keArtikel
 import com.example.anugrahghani_3tic.R
+import kotlinx.coroutines.launch
 import com.google.android.material.chip.ChipGroup
 
 class EdukasiFragment : Fragment() {
 
     // Gambar sementara memakai img_biota_unggulan.
     // Ganti dengan foto masing-masing artikel, mis. R.drawable.edu_sampah_plastik
-    private val semuaArtikel = listOf(
+    // Data cadangan di dalam aplikasi, dipakai saat server tidak terjangkau (offline).
+    private val dataLokal = listOf(
         ArtikelEdukasi(
             "Dampak Sampah Plastik",
             "Sampah plastik yang terbuang ke laut dapat terjerat atau tertelan oleh penyu, ikan, dan burung laut.",
@@ -48,6 +53,9 @@ class EdukasiFragment : Fragment() {
         )
     )
 
+    // Data yang sedang ditampilkan. Awalnya data lokal, lalu diganti data dari Supabase.
+    private var semuaArtikel: List<ArtikelEdukasi> = dataLokal
+
     private lateinit var adapter: EdukasiAdapter
 
     override fun onCreateView(
@@ -67,6 +75,23 @@ class EdukasiFragment : Fragment() {
             Toast.makeText(requireContext(), artikel.judul, Toast.LENGTH_SHORT).show()
         }
         rv.adapter = adapter
+
+        // Ambil artikel dari Supabase lewat REST API (GET /rest/v1/edukasi)
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val hasil = ApiClient.api.getEdukasi().map { it.keArtikel(requireContext()) }
+                if (hasil.isNotEmpty()) {
+                    semuaArtikel = hasil
+                    adapter.ganti(hasil)
+                }
+            } catch (e: Exception) {
+                Toast.makeText(
+                    requireContext(),
+                    "Server tidak terjangkau, menampilkan data lokal",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
 
         // Filter kategori
         val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupEdukasi)

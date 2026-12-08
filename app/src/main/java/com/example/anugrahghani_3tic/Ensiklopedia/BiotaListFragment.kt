@@ -57,7 +57,7 @@ class BiotaListFragment : Fragment() {
             putExtra("nama", biota.nama)
             putExtra("latin", biota.latin)
             putExtra("status", biota.status)
-            putExtra("gambar", biota.gambar)
+            putExtra("gambar", biota.gambarRes(requireContext()))
             putExtra("habitat", biota.habitat)
             putExtra("makanan", biota.makanan)
             putExtra("ciri", biota.ciri)

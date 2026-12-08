@@ -5,28 +5,27 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.R
 import com.google.android.material.chip.ChipGroup
+import kotlinx.coroutines.launch
 
 class EnsiklopediaFragment : Fragment() {
 
     private lateinit var rv: RecyclerView
+    private var semuaKategori: List<KategoriBiota> = emptyList()
 
-    // Gambar kategori sementara memakai img_biota_unggulan.
-    // Ganti dengan R.drawable.kat_ikan, kat_ubur, dan seterusnya jika gambarnya sudah ada.
-    private val semuaKategori by lazy {
-        val gambar = R.drawable.img_biota_unggulan
-        listOf(
-            KategoriBiota("Ikan", BiotaData.jumlah("Ikan"), gambar),
-            KategoriBiota("Ubur - ubur", BiotaData.jumlah("Ubur - ubur"), gambar),
-            KategoriBiota("Mamalia Laut", BiotaData.jumlah("Mamalia Laut"), gambar),
-            KategoriBiota("Terumbu Karang", BiotaData.jumlah("Terumbu Karang"), gambar),
-            KategoriBiota("Arthropoda", BiotaData.jumlah("Arthropoda"), gambar),
-            KategoriBiota("Reptil Laut", BiotaData.jumlah("Reptil Laut"), gambar)
-        )
-    }
+    // Sampul tiap kategori otomatis memakai foto biota pertama di kategori itu.
+    private fun buatDaftarKategori(): List<KategoriBiota> =
+        listOf("Ikan", "Ubur - ubur", "Mamalia Laut", "Terumbu Karang", "Arthropoda", "Reptil Laut")
+            .map { nama -> KategoriBiota(nama, BiotaData.jumlah(nama), sampul(nama)) }
+
+    private fun sampul(kategori: String): Int =
+        BiotaData.perKategori(kategori).firstOrNull()?.gambarRes(requireContext())
+            ?: R.drawable.img_biota_unggulan
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -40,7 +39,23 @@ class EnsiklopediaFragment : Fragment() {
         }
 
         rv = view.findViewById(R.id.rvKategori)
+
+        // Tampilkan dulu data yang ada, lalu perbarui dengan data dari Supabase (REST API)
+        semuaKategori = buatDaftarKategori()
         tampilkan(semuaKategori)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            val berhasil = BiotaData.muatDariApi()
+            semuaKategori = buatDaftarKategori()
+            tampilkan(semuaKategori)
+            if (!berhasil) {
+                Toast.makeText(
+                    requireContext(),
+                    "Server tidak terjangkau, menampilkan data lokal",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
 
         // Chip kategori menyaring daftar kartu
         view.findViewById<ChipGroup>(R.id.chipGroupKategori)

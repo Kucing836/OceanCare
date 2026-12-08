@@ -9,13 +9,24 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.anugrahghani_3tic.Database.AppDatabase
+import com.example.anugrahghani_3tic.Database.FavoritEntity
+import com.example.anugrahghani_3tic.Ensiklopedia.BiotaData
 import com.example.anugrahghani_3tic.R
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class DetailActivity : AppCompatActivity() {
 
     private lateinit var btnFavorit: Button
     private lateinit var btnHati: ImageView
     private lateinit var namaBiota: String
+    private lateinit var dataFavorit: FavoritEntity
+
+    private val dao by lazy { AppDatabase.getInstance(this).favoritDao() }
+    private var sedangFavorit = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +56,16 @@ class DetailActivity : AppCompatActivity() {
             ?: "Berstatus Endangered (terancam punah) menurut IUCN dan dilindungi " +
             "oleh hukum Indonesia."
 
+        // Data yang akan disimpan ke tabel favorit
+        val biotaLengkap = BiotaData.semua.find { it.nama == namaBiota }
+        dataFavorit = FavoritEntity(
+            nama = namaBiota,
+            latin = latin,
+            kategori = biotaLengkap?.kategori ?: "-",
+            status = status,
+            fotoNama = biotaLengkap?.fotoNama ?: ""
+        )
+
         // Isi tampilan
         findViewById<ImageView>(R.id.imgBiota).setImageResource(gambar)
         findViewById<TextView>(R.id.tvNama).text = namaBiota
@@ -63,7 +84,12 @@ class DetailActivity : AppCompatActivity() {
         // Favorit
         btnFavorit = findViewById(R.id.btnFavorit)
         btnHati = findViewById(R.id.btnHati)
-        perbaruiTampilanFavorit()
+
+        // READ: cek di database apakah biota ini sudah difavoritkan
+        lifecycleScope.launch {
+            sedangFavorit = withContext(Dispatchers.IO) { dao.cari(namaBiota) != null }
+            perbaruiTampilanFavorit()
+        }
 
         btnFavorit.setOnClickListener { toggleFavorit() }
         btnHati.setOnClickListener { toggleFavorit() }
@@ -82,28 +108,29 @@ class DetailActivity : AppCompatActivity() {
         row.findViewById<TextView>(R.id.tvIsi).text = isi
     }
 
-    // ---------- Favorit (disimpan di SharedPreferences) ----------
-
-    private fun favoritPref() = getSharedPreferences("favorit_pref", MODE_PRIVATE)
-
-    private fun sudahFavorit(): Boolean =
-        favoritPref().getStringSet("daftar", emptySet())?.contains(namaBiota) == true
+    // ---------- Favorit (disimpan di database Room) ----------
 
     private fun toggleFavorit() {
-        val daftar = favoritPref().getStringSet("daftar", emptySet())!!.toMutableSet()
-        if (daftar.contains(namaBiota)) {
-            daftar.remove(namaBiota)
-            Toast.makeText(this, "Dihapus dari favorit", Toast.LENGTH_SHORT).show()
-        } else {
-            daftar.add(namaBiota)
-            Toast.makeText(this, "Ditambahkan ke favorit", Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                if (sedangFavorit) {
+                    dao.hapus(namaBiota)        // DELETE
+                } else {
+                    dao.tambah(dataFavorit)     // CREATE
+                }
+            }
+            sedangFavorit = !sedangFavorit
+            Toast.makeText(
+                this@DetailActivity,
+                if (sedangFavorit) "Ditambahkan ke favorit" else "Dihapus dari favorit",
+                Toast.LENGTH_SHORT
+            ).show()
+            perbaruiTampilanFavorit()
         }
-        favoritPref().edit().putStringSet("daftar", daftar).apply()
-        perbaruiTampilanFavorit()
     }
 
     private fun perbaruiTampilanFavorit() {
-        if (sudahFavorit()) {
+        if (sedangFavorit) {
             btnFavorit.text = "Hapus dari Favorit"
             btnHati.setImageResource(R.drawable.ic_heart_fill)
         } else {

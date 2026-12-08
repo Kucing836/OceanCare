@@ -10,7 +10,12 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.example.anugrahghani_3tic.Database.AppDatabase
 import com.example.anugrahghani_3tic.Kuis.KuisProgress
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import com.example.anugrahghani_3tic.Login_Activity
 import com.example.anugrahghani_3tic.R
 
@@ -38,8 +43,6 @@ class AkunFragment : Fragment() {
         val email = akun.getString("email", "-") ?: "-"
         val username = akun.getString("username", "-") ?: "-"
 
-        val jumlahFavorit = context.getSharedPreferences("favorit_pref", Context.MODE_PRIVATE)
-            .getStringSet("daftar", emptySet())?.size ?: 0
         val levelTertinggi = KuisProgress.levelTerbuka(context)
 
         view.findViewById<TextView>(R.id.tvNamaAkun).text = nama
@@ -47,7 +50,13 @@ class AkunFragment : Fragment() {
 
         isiBaris(view, R.id.rowUsername, "Username", username)
         isiBaris(view, R.id.rowEmail, "Email", email)
-        isiBaris(view, R.id.rowFavorit, "Biota favorit", "$jumlahFavorit biota")
+        // Jumlah favorit dihitung dari database Room
+        viewLifecycleOwner.lifecycleScope.launch {
+            val jumlah = withContext(Dispatchers.IO) {
+                AppDatabase.getInstance(context).favoritDao().jumlah()
+            }
+            isiBaris(view, R.id.rowFavorit, "Biota favorit", "$jumlah biota")
+        }
         isiBaris(view, R.id.rowLevel, "Level kuis saat ini", "Level $levelTertinggi")
     }
 
