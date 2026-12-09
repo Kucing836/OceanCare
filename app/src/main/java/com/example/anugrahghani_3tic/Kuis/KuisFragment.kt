@@ -1,5 +1,6 @@
 package com.example.anugrahghani_3tic.Kuis
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +10,7 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.R
+import kotlin.jvm.java
 
 class KuisFragment : Fragment() {
 
@@ -27,8 +29,10 @@ class KuisFragment : Fragment() {
 
         adapter = LevelAdapter(buatDaftarLevel()) { level ->
             if (level.terbuka) {
-                // TODO: buka halaman soal untuk level ini
-                Toast.makeText(requireContext(), "Memulai Level ${level.nomor}", Toast.LENGTH_SHORT).show()
+                // Buka halaman soal untuk level yang dipilih
+                val intent = Intent(requireContext(), KuisSoalActivity::class.java)
+                    .putExtra(KuisSoalActivity.EXTRA_LEVEL, level.nomor)
+                startActivity(intent)
             } else {
                 Toast.makeText(
                     requireContext(),

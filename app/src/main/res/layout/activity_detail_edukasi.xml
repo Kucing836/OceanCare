@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E3F6FD"
+    tools:context=".Edukasi.DetailEdukasiActivity">
+
+    <!-- Foto artikel di bagian atas -->
+    <ImageView
+        android:id="@+id/imgArtikel"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:contentDescription="Foto artikel"
+        android:scaleType="centerCrop"
+        android:src="@drawable/img_biota_unggulan" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Ruang agar foto terlihat; lembar putih menimpanya -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="210dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_sheet_top"
+                android:orientation="vertical"
+                android:paddingStart="22dp"
+                android:paddingTop="22dp"
+                android:paddingEnd="22dp"
+                android:paddingBottom="40dp">
+
+                <TextView
+                    android:id="@+id/tvKategoriArtikel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_info_box"
+                    android:fontFamily="@font/poppins_black"
+                    android:paddingStart="12dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="3dp"
+                    android:textColor="#00336C"
+                    android:textSize="11sp"
+                    tools:text="Lingkungan" />
+
+                <TextView
+                    android:id="@+id/tvJudulArtikel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/poppins_black"
+                    android:textColor="#00336C"
+                    android:textSize="22sp"
+                    tools:text="Dampak Sampah Plastik" />
+
+                <TextView
+                    android:id="@+id/tvRingkasArtikel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/poppins_black"
+                    android:lineSpacingExtra="3dp"
+                    android:textColor="#0A6FA8"
+                    android:textSize="13sp"
+                    tools:text="Ringkasan singkat artikel." />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="#CFE6F0" />
+
+                <TextView
+                    android:id="@+id/tvIsiArtikel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_black"
+                    android:lineSpacingExtra="5dp"
+                    android:textColor="#1B2B3A"
+                    android:textSize="14sp"
+                    tools:text="Isi lengkap artikel." />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Tombol kembali -->
+    <ImageView
+        android:id="@+id/btnBack"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="40dp"
+        android:contentDescription="Kembali"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@color/white" />
+
+</FrameLayout>

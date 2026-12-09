@@ -47,6 +47,12 @@
             android:name=".Tutorial.TutorialActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Kuis.KuisSoalActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".Edukasi.DetailEdukasiActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

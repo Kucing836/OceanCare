@@ -219,6 +219,18 @@ object BiotaData {
     fun perKategori(kategori: String): List<BiotaLaut> =
         semua.filter { it.kategori == kategori }
 
+    /** Pencarian: cocok dengan nama, nama latin, kategori, atau status (huruf besar/kecil tidak berpengaruh). */
+    fun cari(kata: String): List<BiotaLaut> {
+        val kunci = kata.trim()
+        if (kunci.isEmpty()) return emptyList()
+        return semua.filter {
+            it.nama.contains(kunci, ignoreCase = true) ||
+                    it.latin.contains(kunci, ignoreCase = true) ||
+                    it.kategori.contains(kunci, ignoreCase = true) ||
+                    it.status.contains(kunci, ignoreCase = true)
+        }
+    }
+
     /** Jumlah biota di satu kategori (untuk tulisan "N Jenis"). */
     fun jumlah(kategori: String): Int = perKategori(kategori).size
 }

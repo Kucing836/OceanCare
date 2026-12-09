@@ -26,7 +26,8 @@ data class EdukasiDto(
     val judul: String? = null,
     val ringkas: String? = null,
     val kategori: String? = null,
-    @SerializedName("gambar_nama") val gambarNama: String? = null
+    @SerializedName("gambar_nama") val gambarNama: String? = null,
+    val isi: String? = null
 )
 
 /** Mengubah data dari server menjadi data yang dipakai layar Ensiklopedia. */
@@ -50,6 +51,7 @@ fun EdukasiDto.keArtikel(context: Context): ArtikelEdukasi {
         judul = judul ?: "-",
         ringkas = ringkas ?: "",
         kategori = kategori ?: "",
-        gambar = gambar
+        gambar = gambar,
+        isi = isi ?: ""
     )
 }

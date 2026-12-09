@@ -50,4 +50,10 @@ class BiotaAdapter(
     }
 
     override fun getItemCount(): Int = data.size
+
+    /** Mengganti isi daftar (dipakai oleh pencarian langsung di Home). */
+    fun ganti(dataBaru: List<BiotaLaut>) {
+        data = dataBaru
+        notifyDataSetChanged()
+    }
 }

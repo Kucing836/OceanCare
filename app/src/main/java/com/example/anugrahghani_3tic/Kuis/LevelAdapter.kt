@@ -29,7 +29,7 @@ object KuisProgress {
 
     // true  = tampilan awal meniru desain (level 1-3 sudah bintang 3, level 4 terbuka)
     // false = tampilan sungguhan (hanya level 1 terbuka, belum ada bintang)
-    const val MODE_DEMO_DESAIN = true
+    const val MODE_DEMO_DESAIN = false
     private const val PREF = "kuis_pref"
 
     fun levelTerbuka(context: android.content.Context): Int =

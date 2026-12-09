@@ -13,7 +13,8 @@ data class ArtikelEdukasi(
     val judul: String,
     val ringkas: String,
     val kategori: String,   // "Laut", "Konservasi", "Lingkungan", atau "Aksi Iklim"
-    val gambar: Int
+    val gambar: Int,
+    val isi: String = ""    // isi lengkap artikel (dipakai di halaman detail)
 )
 
 class EdukasiAdapter(

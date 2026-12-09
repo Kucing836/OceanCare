@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="24dp">
+        android:paddingBottom="110dp">
 
         <!-- ================= HEADER ================= -->
         <FrameLayout
@@ -55,7 +55,7 @@
                         android:layout_height="26dp"
                         android:layout_alignParentEnd="true"
                         android:contentDescription="Notifikasi"
-                        android:src="@drawable/ic_bell"
+                        android:src="@drawable/ic_lamp"
                         app:tint="@color/white" />
                 </RelativeLayout>
 
@@ -63,7 +63,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:fontFamily="@font/baloo2"
+                    android:fontFamily="@font/poppins_black"
                     android:lineSpacingExtra="2dp"
                     android:text="Jelajahi, pelajari, dan jaga laut\nbersama OceanCare"
                     android:textColor="@color/white"
@@ -97,7 +97,7 @@
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:background="@null"
-                        android:fontFamily="@font/baloo2"
+                        android:fontFamily="@font/poppins_black"
                         android:hint="Cari Biota Laut"
                         android:imeOptions="actionSearch"
                         android:importantForAutofill="no"
@@ -110,198 +110,262 @@
             </LinearLayout>
         </FrameLayout>
 
-        <!-- ================= MENU UTAMA ================= -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- Seluruh isi Home; disembunyikan saat hasil pencarian tampil -->
+        <LinearLayout
+            android:id="@+id/layoutKonten"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="-24dp"
-            android:layout_marginEnd="16dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="4dp">
+            android:orientation="vertical">
 
-            <LinearLayout
+            <!-- ================= MENU UTAMA ================= -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:baselineAligned="false"
-                android:orientation="horizontal"
-                android:padding="12dp"
-                android:weightSum="3">
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="-24dp"
+                android:layout_marginEnd="16dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp">
 
-                <ImageView
-                    android:id="@+id/menuEnsiklopedia"
-                    android:layout_width="0dp"
-                    android:layout_height="96dp"
-                    android:layout_weight="1"
-                    android:contentDescription="Ensiklopedia"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/menu_ensiklopedia" />
-
-                <ImageView
-                    android:id="@+id/menuEdukasi"
-                    android:layout_width="0dp"
-                    android:layout_height="96dp"
-                    android:layout_weight="1"
-                    android:contentDescription="Edukasi"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/menu_edukasi" />
-
-                <ImageView
-                    android:id="@+id/menuKuis"
-                    android:layout_width="0dp"
-                    android:layout_height="96dp"
-                    android:layout_weight="1"
-                    android:contentDescription="Kuis"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/menu_kuis" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- ================= BIOTA UNGGULAN ================= -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardUnggulan"
-            android:layout_width="match_parent"
-            android:layout_height="130dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="16dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="3dp">
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <ImageView
-                    android:id="@+id/imgUnggulan"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Biota unggulan"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/img_biota_unggulan" />
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:weightSum="3">
+
+                    <ImageView
+                        android:id="@+id/menuEnsiklopedia"
+                        android:layout_width="0dp"
+                        android:layout_height="96dp"
+                        android:layout_weight="1"
+                        android:contentDescription="Ensiklopedia"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/menu_ensiklopedia" />
+
+                    <ImageView
+                        android:id="@+id/menuEdukasi"
+                        android:layout_width="0dp"
+                        android:layout_height="96dp"
+                        android:layout_weight="1"
+                        android:contentDescription="Edukasi"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/menu_edukasi" />
+
+                    <ImageView
+                        android:id="@+id/menuKuis"
+                        android:layout_width="0dp"
+                        android:layout_height="96dp"
+                        android:layout_weight="1"
+                        android:contentDescription="Kuis"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/menu_kuis" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ================= BIOTA UNGGULAN ================= -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardUnggulan"
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/imgUnggulan"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Biota unggulan"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_biota_unggulan" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_black"
+                            android:text="★ Biota Unggulan"
+                            android:textColor="@color/white"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvNamaUnggulan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins_black"
+                            android:lineSpacingExtra="0dp"
+                            android:text="Penyu Hijau\n(Chelonia Mydas)"
+                            android:textColor="@color/white"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/btnLihatDetail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:background="@drawable/bg_input"
+                            android:fontFamily="@font/poppins_black"
+                            android:paddingStart="12dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="4dp"
+                            android:text="Lihat Detail ➜"
+                            android:textColor="#00336C"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ================= TAHUKAH KAMU ================= -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
+                app:strokeColor="#CDE9F5"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:orientation="vertical"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp">
+                    android:orientation="horizontal"
+                    android:padding="12dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_black"
-                        android:text="★ Biota Unggulan"
-                        android:textColor="@color/white"
-                        android:textSize="13sp" />
+                    <ImageView
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:contentDescription="Ikon tahukah kamu"
+                        android:src="@drawable/ic_bell" />
 
-                    <TextView
-                        android:id="@+id/tvNamaUnggulan"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:fontFamily="@font/poppins_black"
-                        android:lineSpacingExtra="0dp"
-                        android:text="Penyu Hijau\n(Chelonia Mydas)"
-                        android:textColor="@color/white"
-                        android:textSize="15sp" />
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/btnLihatDetail"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_input"
-                        android:fontFamily="@font/poppins_black"
-                        android:paddingStart="12dp"
-                        android:paddingTop="4dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="4dp"
-                        android:text="Lihat Detail ➜"
-                        android:textColor="#00336C"
-                        android:textSize="12sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_black"
+                            android:text="Tahukah Kamu?"
+                            android:textColor="#00336C"
+                            android:textSize="20sp" />
+
+                        <TextView
+                            android:id="@+id/tvFakta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_black"
+                            android:text="Terumbu karang hanya menutupi sebagian kecil dasar laut, tetapi menjadi habitat bagi banyak spesies laut."
+                            android:textColor="#1B1B1B"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </LinearLayout>
-            </FrameLayout>
-        </com.google.android.material.card.MaterialCardView>
+            </com.google.android.material.card.MaterialCardView>
 
-        <!-- ================= TAHUKAH KAMU ================= -->
-        <com.google.android.material.card.MaterialCardView
+            <!-- ================= BIOTA FAVORITE ================= -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/poppins_black"
+                android:text="★ Biota Favorite"
+                android:textColor="#00336C"
+                android:textSize="14sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFavorit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipToPadding="false"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_biota_favorit" />
+
+            <TextView
+                android:id="@+id/tvKosongFavorit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="16dp"
+                android:fontFamily="@font/poppins_black"
+                android:text="Belum ada biota favorit. Buka detail biota lalu tekan ikon hati."
+                android:textColor="#00336C"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <!-- ================= HASIL PENCARIAN ================= -->
+        <LinearLayout
+            android:id="@+id/layoutHasil"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="16dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="3dp"
-            app:strokeColor="#CDE9F5"
-            app:strokeWidth="1dp">
+            android:orientation="vertical"
+            android:visibility="gone">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvJudulHasil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_black"
+                android:textColor="#00336C"
+                android:textSize="14sp"
+                tools:text="2 hasil untuk &quot;penyu&quot;" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHasilCari"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="12dp">
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="2"
+                tools:listitem="@layout/item_biota" />
 
-                <ImageView
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:contentDescription="Ikon tahukah kamu"
-                    android:src="@drawable/ic_lamp" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_black"
-                        android:text="Tahukah Kamu?"
-                        android:textColor="#00336C"
-                        android:textSize="20sp" />
-
-                    <TextView
-                        android:id="@+id/tvFakta"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/baloo2"
-                        android:text="Terumbu karang hanya menutupi sebagian kecil dasar laut, tetapi menjadi habitat bagi banyak spesies laut."
-                        android:textColor="#1B1B1B"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- ================= BIOTA FAVORITE ================= -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="20dp"
-            android:fontFamily="@font/poppins_black"
-            android:text="★ Biota Favorite"
-            android:textColor="#00336C"
-            android:textSize="14sp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvFavorit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:clipToPadding="false"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:itemCount="3"
-            tools:listitem="@layout/item_biota_favorit" />
+            <TextView
+                android:id="@+id/tvHasilKosong"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:fontFamily="@font/poppins_black"
+                android:gravity="center"
+                android:text="Biota tidak ditemukan. Coba kata kunci lain."
+                android:textColor="#00336C"
+                android:textSize="13sp"
+                android:visibility="gone" />
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
