@@ -7,16 +7,13 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.View
 import android.widget.Button
-import android.widget.ImageView
-import android.widget.ProgressBar
-import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.ActivityKuisSoalBinding
 
 /** Halaman mengerjakan kuis: 10 soal per level, ada timer, skor, dan bintang. */
 class KuisSoalActivity : AppCompatActivity() {
@@ -26,26 +23,22 @@ class KuisSoalActivity : AppCompatActivity() {
         private const val WAKTU_MS = 10 * 60 * 1000L   // 10 menit
     }
 
+    private lateinit var binding: ActivityKuisSoalBinding
     private var level = 1
     private lateinit var daftarSoal: List<SoalKuis>
     private var indeks = 0
     private var jumlahBenar = 0
     private var sudahJawab = false
     private var timer: CountDownTimer? = null
-
-    private lateinit var tvProgress: TextView
-    private lateinit var progressSoal: ProgressBar
-    private lateinit var tvPertanyaan: TextView
-    private lateinit var tvTimer: TextView
-    private lateinit var btnLanjut: Button
     private lateinit var opsi: List<Button>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_kuis_soal)
+        binding = ActivityKuisSoalBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
@@ -54,23 +47,15 @@ class KuisSoalActivity : AppCompatActivity() {
         level = intent.getIntExtra(EXTRA_LEVEL, 1)
         daftarSoal = BankSoal.untukLevel(level)
 
-        tvProgress = findViewById(R.id.tvProgress)
-        progressSoal = findViewById(R.id.progressSoal)
-        tvPertanyaan = findViewById(R.id.tvPertanyaan)
-        tvTimer = findViewById(R.id.tvTimer)
-        btnLanjut = findViewById(R.id.btnLanjut)
-        opsi = listOf(
-            findViewById(R.id.opsiA), findViewById(R.id.opsiB),
-            findViewById(R.id.opsiC), findViewById(R.id.opsiD)
-        )
+        opsi = listOf(binding.opsiA, binding.opsiB, binding.opsiC, binding.opsiD)
 
-        findViewById<TextView>(R.id.tvLevel).text = "Level $level"
-        progressSoal.max = daftarSoal.size
+        binding.tvLevel.text = "Level $level"
+        binding.progressSoal.max = daftarSoal.size
 
         opsi.forEachIndexed { nomor, tombol -> tombol.setOnClickListener { jawab(nomor) } }
-        btnLanjut.setOnClickListener { soalBerikutnya() }
+        binding.btnLanjut.setOnClickListener { soalBerikutnya() }
 
-        findViewById<ImageView>(R.id.btnBack).setOnClickListener { konfirmasiKeluar() }
+        binding.btnBack.setOnClickListener { konfirmasiKeluar() }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = konfirmasiKeluar()
         })
@@ -90,9 +75,9 @@ class KuisSoalActivity : AppCompatActivity() {
         val soal = daftarSoal[indeks]
         sudahJawab = false
 
-        tvProgress.text = "Soal ${indeks + 1} dari ${daftarSoal.size}"
-        progressSoal.progress = indeks + 1
-        tvPertanyaan.text = soal.pertanyaan
+        binding.tvProgress.text = "Soal ${indeks + 1} dari ${daftarSoal.size}"
+        binding.progressSoal.progress = indeks + 1
+        binding.tvPertanyaan.text = soal.pertanyaan
 
         opsi.forEachIndexed { nomor, tombol ->
             tombol.text = soal.pilihan[nomor]
@@ -100,7 +85,7 @@ class KuisSoalActivity : AppCompatActivity() {
             tombol.backgroundTintList = null
             tombol.setTextColor(Color.parseColor("#00336C"))
         }
-        btnLanjut.visibility = View.INVISIBLE
+        binding.btnLanjut.visibility = View.INVISIBLE
     }
 
     private fun jawab(pilihan: Int) {
@@ -118,8 +103,8 @@ class KuisSoalActivity : AppCompatActivity() {
         opsi[benar].setTextColor(Color.WHITE)
         if (pilihan != benar) opsi[pilihan].setTextColor(Color.WHITE)
 
-        btnLanjut.text = if (indeks == daftarSoal.size - 1) "Lihat Hasil" else "Lanjut"
-        btnLanjut.visibility = View.VISIBLE
+        binding.btnLanjut.text = if (indeks == daftarSoal.size - 1) "Lihat Hasil" else "Lanjut"
+        binding.btnLanjut.visibility = View.VISIBLE
     }
 
     private fun warnai(tombol: Button, warna: String) {
@@ -141,11 +126,11 @@ class KuisSoalActivity : AppCompatActivity() {
         timer = object : CountDownTimer(WAKTU_MS, 1000) {
             override fun onTick(sisaMs: Long) {
                 val detik = sisaMs / 1000
-                tvTimer.text = String.format("%02d:%02d", detik / 60, detik % 60)
+                binding.tvTimer.text = String.format("%02d:%02d", detik / 60, detik % 60)
             }
 
             override fun onFinish() {
-                tvTimer.text = "00:00"
+                binding.tvTimer.text = "00:00"
                 selesai(waktuHabis = true)
             }
         }.start()

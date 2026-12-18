@@ -4,10 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.fragment.app.Fragment
-import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.FragmentTutorialPageBinding
 
 /**
  * Kerangka satu halaman tutorial.
@@ -20,14 +18,25 @@ abstract class TutorialPageFragment : Fragment() {
     abstract val deskripsi: String
     abstract val gambar: Int
 
+    private var _binding: FragmentTutorialPageBinding? = null
+    private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.fragment_tutorial_page, container, false)
+    ): View {
+        _binding = FragmentTutorialPageBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<ImageView>(R.id.imgTutorial).setImageResource(gambar)
-        view.findViewById<TextView>(R.id.tvJudulTutorial).text = judul
-        view.findViewById<TextView>(R.id.tvDeskripsiTutorial).text = deskripsi
+        binding.imgTutorial.setImageResource(gambar)
+        binding.tvJudulTutorial.text = judul
+        binding.tvDeskripsiTutorial.text = deskripsi
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

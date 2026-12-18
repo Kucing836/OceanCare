@@ -2,15 +2,15 @@ package com.example.anugrahghani_3tic.Tutorial
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
+import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.example.anugrahghani_3tic.Login_Activity
 import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.ActivityTutorialBinding
 
 class TutorialActivity : AppCompatActivity() {
 
@@ -20,10 +20,7 @@ class TutorialActivity : AppCompatActivity() {
         const val TAMPILKAN_SELALU = true
     }
 
-    private lateinit var viewPager: ViewPager2
-    private lateinit var layoutDots: LinearLayout
-    private lateinit var btnLanjut: Button
-    private lateinit var tvLewati: TextView
+    private lateinit var binding: ActivityTutorialBinding
 
     private val halaman: List<Fragment> = listOf(
         Tutorial1Fragment(),
@@ -41,48 +38,44 @@ class TutorialActivity : AppCompatActivity() {
             return
         }
 
-        setContentView(R.layout.activity_tutorial)
+        binding = ActivityTutorialBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        viewPager = findViewById(R.id.viewPager)
-        layoutDots = findViewById(R.id.layoutDots)
-        btnLanjut = findViewById(R.id.btnLanjut)
-        tvLewati = findViewById(R.id.tvLewati)
-
-        viewPager.adapter = TutorialPagerAdapter(this, halaman)
+        binding.viewPager.adapter = TutorialPagerAdapter(this, halaman)
 
         buatDots(halaman.size)
         perbaruiTampilan(0)
 
         // Berubah saat halaman digeser
-        viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+        binding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 perbaruiTampilan(position)
             }
         })
 
-        btnLanjut.setOnClickListener {
-            val berikut = viewPager.currentItem + 1
-            if (berikut < halaman.size) viewPager.currentItem = berikut else selesai()
+        binding.btnLanjut.setOnClickListener {
+            val berikut = binding.viewPager.currentItem + 1
+            if (berikut < halaman.size) binding.viewPager.currentItem = berikut else selesai()
         }
 
-        tvLewati.setOnClickListener { selesai() }
+        binding.tvLewati.setOnClickListener { selesai() }
     }
 
     /** Teks tombol, tombol Lewati, dan titik indikator mengikuti halaman aktif. */
     private fun perbaruiTampilan(posisi: Int) {
         val terakhir = posisi == halaman.size - 1
-        btnLanjut.text = if (terakhir) "Mulai" else "Lanjut"
-        tvLewati.visibility = if (terakhir) android.view.View.INVISIBLE else android.view.View.VISIBLE
+        binding.btnLanjut.text = if (terakhir) "Mulai" else "Lanjut"
+        binding.tvLewati.visibility = if (terakhir) View.INVISIBLE else View.VISIBLE
 
-        for (i in 0 until layoutDots.childCount) {
-            (layoutDots.getChildAt(i) as ImageView).setImageResource(
+        for (i in 0 until binding.layoutDots.childCount) {
+            (binding.layoutDots.getChildAt(i) as ImageView).setImageResource(
                 if (i == posisi) R.drawable.dot_active else R.drawable.dot_inactive
             )
         }
     }
 
     private fun buatDots(jumlah: Int) {
-        layoutDots.removeAllViews()
+        binding.layoutDots.removeAllViews()
         repeat(jumlah) {
             val dot = ImageView(this)
             val ukuran = dp(10)
@@ -90,7 +83,7 @@ class TutorialActivity : AppCompatActivity() {
             params.setMargins(dp(5), 0, dp(5), 0)
             dot.layoutParams = params
             dot.setImageResource(R.drawable.dot_inactive)
-            layoutDots.addView(dot)
+            binding.layoutDots.addView(dot)
         }
     }
 

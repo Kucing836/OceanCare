@@ -2,12 +2,10 @@ package com.example.anugrahghani_3tic.Favorite
 
 import android.content.Context
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.ItemFavoritBinding
 
 /** Data satu biota pada halaman Favorit. */
 data class BiotaFavorit(
@@ -18,18 +16,16 @@ data class BiotaFavorit(
 )
 
 /**
- * Daftar biota yang tersedia di aplikasi.
- * Tambahkan biota lain di sini. Nama harus sama dengan nama yang dikirim ke DetailActivity.
+ * Daftar biota yang tersedia di aplikasi (data lama sebelum Room dipakai).
+ * Tidak lagi dipakai oleh halaman Favorit, boleh dihapus.
  */
 object KatalogBiota {
     val daftar: List<BiotaFavorit> = listOf(
         BiotaFavorit("Penyu Hijau", "Chelonia Mydas", "Endangered", R.drawable.img_biota_unggulan)
-        // BiotaFavorit("Ikan Badut", "Amphiprion ocellaris", "Least Concern", R.drawable.ikan_badut),
-        // BiotaFavorit("Ubur-ubur", "Aurelia aurita", "Least Concern", R.drawable.ubur_ubur),
     )
 }
 
-/** Membaca dan mengubah daftar nama favorit yang disimpan oleh DetailActivity. */
+/** Membaca dan mengubah daftar nama favorit lama di SharedPreferences (tidak dipakai lagi). */
 object FavoritPref {
     private const val PREF = "favorit_pref"
     private const val KEY = "daftar"
@@ -51,26 +47,20 @@ class FavoriteAdapter(
     private val onHapus: (BiotaFavorit) -> Unit
 ) : RecyclerView.Adapter<FavoriteAdapter.VH>() {
 
-    class VH(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val img: ImageView = itemView.findViewById(R.id.imgFavorit)
-        val nama: TextView = itemView.findViewById(R.id.tvNamaFavorit)
-        val latin: TextView = itemView.findViewById(R.id.tvLatinFavorit)
-        val hapus: ImageView = itemView.findViewById(R.id.btnHapusFavorit)
-    }
+    class VH(val binding: ItemFavoritBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_favorit, parent, false)
-        return VH(view)
+        val binding = ItemFavoritBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return VH(binding)
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = data[position]
-        holder.img.setImageResource(item.gambar)
-        holder.nama.text = item.nama
-        holder.latin.text = item.latin
+        holder.binding.imgFavorit.setImageResource(item.gambar)
+        holder.binding.tvNamaFavorit.text = item.nama
+        holder.binding.tvLatinFavorit.text = item.latin
         holder.itemView.setOnClickListener { onClick(item) }
-        holder.hapus.setOnClickListener { onHapus(item) }
+        holder.binding.btnHapusFavorit.setOnClickListener { onHapus(item) }
     }
 
     override fun getItemCount(): Int = data.size

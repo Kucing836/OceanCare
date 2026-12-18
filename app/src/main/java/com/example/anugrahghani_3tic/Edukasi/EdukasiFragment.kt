@@ -6,18 +6,19 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.Api.ApiClient
 import com.example.anugrahghani_3tic.Api.keArtikel
 import com.example.anugrahghani_3tic.R
-import com.google.android.material.chip.ChipGroup
+import com.example.anugrahghani_3tic.databinding.FragmentEdukasiBinding
 import kotlinx.coroutines.launch
 
 class EdukasiFragment : Fragment() {
+
+    private var _binding: FragmentEdukasiBinding? = null
+    private val binding get() = _binding!!
 
     // Data cadangan di dalam aplikasi, dipakai saat server tidak terjangkau (offline).
     // Gambar sementara memakai img_biota_unggulan; ganti dengan foto masing-masing artikel.
@@ -98,18 +99,18 @@ class EdukasiFragment : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.fragment_edukasi, container, false)
+    ): View {
+        _binding = FragmentEdukasiBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        view.findViewById<ImageView>(R.id.btnBack).setOnClickListener {
-            parentFragmentManager.popBackStack()
-        }
+        binding.btnBack.setOnClickListener { parentFragmentManager.popBackStack() }
 
-        val rv = view.findViewById<RecyclerView>(R.id.rvEdukasi)
         adapter = EdukasiAdapter(semuaArtikel) { artikel -> bukaArtikel(artikel) }
-        rv.adapter = adapter
+        binding.rvEdukasi.adapter = adapter
 
         // Ambil artikel dari Supabase lewat REST API (GET /rest/v1/edukasi)
         viewLifecycleOwner.lifecycleScope.launch {
@@ -136,8 +137,7 @@ class EdukasiFragment : Fragment() {
         }
 
         // Filter kategori
-        val chipGroup = view.findViewById<ChipGroup>(R.id.chipGroupEdukasi)
-        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+        binding.chipGroupEdukasi.setOnCheckedStateChangeListener { _, checkedIds ->
             val kategori = when (checkedIds.firstOrNull()) {
                 R.id.chipLaut -> "Laut"
                 R.id.chipKonservasi -> "Konservasi"
@@ -162,5 +162,10 @@ class EdukasiFragment : Fragment() {
             putExtra("gambar", artikel.gambar)
         }
         startActivity(intent)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

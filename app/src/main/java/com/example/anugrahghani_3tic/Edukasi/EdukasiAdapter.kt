@@ -1,12 +1,9 @@
 package com.example.anugrahghani_3tic.Edukasi
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.ItemEdukasiBinding
 
 /** Satu artikel edukasi. */
 data class ArtikelEdukasi(
@@ -22,23 +19,18 @@ class EdukasiAdapter(
     private val onClick: (ArtikelEdukasi) -> Unit
 ) : RecyclerView.Adapter<EdukasiAdapter.VH>() {
 
-    class VH(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val img: ImageView = itemView.findViewById(R.id.imgEdukasi)
-        val judul: TextView = itemView.findViewById(R.id.tvJudulEdukasi)
-        val ringkas: TextView = itemView.findViewById(R.id.tvRingkasEdukasi)
-    }
+    class VH(val binding: ItemEdukasiBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_edukasi, parent, false)
-        return VH(view)
+        val binding = ItemEdukasiBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return VH(binding)
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = data[position]
-        holder.img.setImageResource(item.gambar)
-        holder.judul.text = item.judul
-        holder.ringkas.text = item.ringkas
+        holder.binding.imgEdukasi.setImageResource(item.gambar)
+        holder.binding.tvJudulEdukasi.text = item.judul
+        holder.binding.tvRingkasEdukasi.text = item.ringkas
         holder.itemView.setOnClickListener { onClick(item) }
     }
 

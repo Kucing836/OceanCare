@@ -5,27 +5,28 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.RecyclerView
-import com.example.anugrahghani_3tic.R
-import kotlin.jvm.java
+import com.example.anugrahghani_3tic.databinding.FragmentKuisBinding
 
 class KuisFragment : Fragment() {
+
+    private var _binding: FragmentKuisBinding? = null
+    private val binding get() = _binding!!
 
     private lateinit var adapter: LevelAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.fragment_kuis, container, false)
+    ): View {
+        _binding = FragmentKuisBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        view.findViewById<ImageView>(R.id.btnBack).setOnClickListener {
-            parentFragmentManager.popBackStack()
-        }
+        binding.btnBack.setOnClickListener { parentFragmentManager.popBackStack() }
 
         adapter = LevelAdapter(buatDaftarLevel()) { level ->
             if (level.terbuka) {
@@ -41,13 +42,13 @@ class KuisFragment : Fragment() {
                 ).show()
             }
         }
-        view.findViewById<RecyclerView>(R.id.rvLevel).adapter = adapter
+        binding.rvLevel.adapter = adapter
     }
 
     // Perbarui tampilan setiap kali kembali ke halaman ini (mis. setelah selesai mengerjakan kuis)
     override fun onResume() {
         super.onResume()
-        if (::adapter.isInitialized) adapter.ganti(buatDaftarLevel())
+        if (_binding != null && ::adapter.isInitialized) adapter.ganti(buatDaftarLevel())
     }
 
     private fun buatDaftarLevel(): List<LevelKuis> {
@@ -60,5 +61,10 @@ class KuisFragment : Fragment() {
                 bintang = KuisProgress.bintang(context, nomor)
             )
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

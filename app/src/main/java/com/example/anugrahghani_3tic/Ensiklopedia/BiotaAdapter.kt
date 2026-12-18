@@ -3,12 +3,9 @@ package com.example.anugrahghani_3tic.Ensiklopedia
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.ItemBiotaBinding
 
 /** Adapter RecyclerView untuk daftar biota laut. */
 class BiotaAdapter(
@@ -16,25 +13,21 @@ class BiotaAdapter(
     private val onClick: (BiotaLaut) -> Unit
 ) : RecyclerView.Adapter<BiotaAdapter.VH>() {
 
-    class VH(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val img: ImageView = itemView.findViewById(R.id.imgBiota)
-        val nama: TextView = itemView.findViewById(R.id.tvNamaBiota)
-        val latin: TextView = itemView.findViewById(R.id.tvLatinBiota)
-        val status: TextView = itemView.findViewById(R.id.tvStatusBiota)
-    }
+    class VH(val binding: ItemBiotaBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_biota, parent, false)
-        return VH(view)
+        val binding = ItemBiotaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return VH(binding)
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = data[position]
-        holder.img.setImageResource(item.gambarRes(holder.itemView.context))
-        holder.nama.text = item.nama
-        holder.latin.text = item.latin
-        holder.status.text = item.status
+        val b = holder.binding
+
+        b.imgBiota.setImageResource(item.gambarRes(holder.itemView.context))
+        b.tvNamaBiota.text = item.nama
+        b.tvLatinBiota.text = item.latin
+        b.tvStatusBiota.text = item.status
 
         // Warna label status mengikuti tingkat keterancaman
         val (latar, teks) = when (item.status) {
@@ -43,8 +36,8 @@ class BiotaAdapter(
             "Least Concern" -> "#D8F3DC" to "#2E7D32"
             else -> "#E3EAF0" to "#546E7A"
         }
-        holder.status.backgroundTintList = ColorStateList.valueOf(Color.parseColor(latar))
-        holder.status.setTextColor(Color.parseColor(teks))
+        b.tvStatusBiota.backgroundTintList = ColorStateList.valueOf(Color.parseColor(latar))
+        b.tvStatusBiota.setTextColor(Color.parseColor(teks))
 
         holder.itemView.setOnClickListener { onClick(item) }
     }

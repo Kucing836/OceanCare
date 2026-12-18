@@ -5,17 +5,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.Home.DetailActivity
-import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.FragmentDaftarBiotaBinding
 
 /**
  * Halaman daftar biota. Dipakai untuk dua keperluan:
  *  1. daftar biota satu kategori (dibuka dari Ensiklopedia), lewat newInstance(kategori)
- *  2. hasil pencarian (dibuka dari kolom cari di Home), lewat newPencarian(kata)
+ *  2. hasil pencarian, lewat newPencarian(kata)
  */
 class BiotaListFragment : Fragment() {
 
@@ -36,9 +33,15 @@ class BiotaListFragment : Fragment() {
         }
     }
 
+    private var _binding: FragmentDaftarBiotaBinding? = null
+    private val binding get() = _binding!!
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.fragment_daftar_biota, container, false)
+    ): View {
+        _binding = FragmentDaftarBiotaBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -50,27 +53,23 @@ class BiotaListFragment : Fragment() {
         val daftar: List<BiotaLaut>
         if (kata != null) {
             daftar = BiotaData.cari(kata)
-            view.findViewById<TextView>(R.id.tvJudulKategori).text = "Hasil Pencarian"
-            view.findViewById<TextView>(R.id.tvJumlah).text = "${daftar.size} hasil untuk \"$kata\""
+            binding.tvJudulKategori.text = "Hasil Pencarian"
+            binding.tvJumlah.text = "${daftar.size} hasil untuk \"$kata\""
         } else {
             daftar = BiotaData.perKategori(kategori)
-            view.findViewById<TextView>(R.id.tvJudulKategori).text = kategori
-            view.findViewById<TextView>(R.id.tvJumlah).text = "${daftar.size} Jenis"
+            binding.tvJudulKategori.text = kategori
+            binding.tvJumlah.text = "${daftar.size} Jenis"
         }
 
-        view.findViewById<ImageView>(R.id.btnBack).setOnClickListener {
-            parentFragmentManager.popBackStack()
-        }
-
-        val rv = view.findViewById<RecyclerView>(R.id.rvBiota)
-        val tvKosong = view.findViewById<TextView>(R.id.tvKosong)
+        binding.btnBack.setOnClickListener { parentFragmentManager.popBackStack() }
 
         if (daftar.isEmpty()) {
-            rv.visibility = View.GONE
-            tvKosong.visibility = View.VISIBLE
-            tvKosong.text = if (kata != null) "Biota \"$kata\" tidak ditemukan." else "Belum ada biota di kategori ini."
+            binding.rvBiota.visibility = View.GONE
+            binding.tvKosong.visibility = View.VISIBLE
+            binding.tvKosong.text =
+                if (kata != null) "Biota \"$kata\" tidak ditemukan." else "Belum ada biota di kategori ini."
         } else {
-            rv.adapter = BiotaAdapter(daftar) { biota -> bukaDetail(biota) }
+            binding.rvBiota.adapter = BiotaAdapter(daftar) { biota -> bukaDetail(biota) }
         }
     }
 
@@ -87,5 +86,10 @@ class BiotaListFragment : Fragment() {
             putExtra("konservasi", biota.konservasi)
         }
         startActivity(intent)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

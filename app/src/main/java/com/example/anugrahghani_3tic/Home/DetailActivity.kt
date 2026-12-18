@@ -2,10 +2,6 @@ package com.example.anugrahghani_3tic.Home
 
 import android.graphics.Color
 import android.os.Bundle
-import android.view.View
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -14,14 +10,15 @@ import com.example.anugrahghani_3tic.Database.AppDatabase
 import com.example.anugrahghani_3tic.Database.FavoritEntity
 import com.example.anugrahghani_3tic.Ensiklopedia.BiotaData
 import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.ActivityDetailBinding
+import com.example.anugrahghani_3tic.databinding.ItemInfoDetailBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class DetailActivity : AppCompatActivity() {
 
-    private lateinit var btnFavorit: Button
-    private lateinit var btnHati: ImageView
+    private lateinit var binding: ActivityDetailBinding
     private lateinit var namaBiota: String
     private lateinit var dataFavorit: FavoritEntity
 
@@ -31,7 +28,8 @@ class DetailActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_detail)
+        binding = ActivityDetailBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         // Data dikirim dari halaman sebelumnya lewat Intent.
         // Kalau tidak ada, dipakai data bawaan Penyu Hijau.
@@ -67,23 +65,19 @@ class DetailActivity : AppCompatActivity() {
         )
 
         // Isi tampilan
-        findViewById<ImageView>(R.id.imgBiota).setImageResource(gambar)
-        findViewById<TextView>(R.id.tvNama).text = namaBiota
-        findViewById<TextView>(R.id.tvLatin).text = latin
-        findViewById<TextView>(R.id.tvStatusBadge).text = status
+        binding.imgBiota.setImageResource(gambar)
+        binding.tvNama.text = namaBiota
+        binding.tvLatin.text = latin
+        binding.tvStatusBadge.text = status
 
-        isiBaris(R.id.rowHabitat, R.drawable.ic_habitat, "Habitat", habitat)
-        isiBaris(R.id.rowMakanan, R.drawable.ic_makanan, "Makanan", makanan)
-        isiBaris(R.id.rowCiri, R.drawable.ic_info, "Ciri-ciri", ciri)
-        isiBaris(R.id.rowFakta, R.drawable.ic_star_fill, "Fakta Menarik", fakta, "#FFB300")
-        isiBaris(R.id.rowKonservasi, R.drawable.ic_shield, "Status Konservasi", konservasi)
+        isiBaris(binding.rowHabitat, R.drawable.ic_habitat, "Habitat", habitat)
+        isiBaris(binding.rowMakanan, R.drawable.ic_makanan, "Makanan", makanan)
+        isiBaris(binding.rowCiri, R.drawable.ic_info, "Ciri-ciri", ciri)
+        isiBaris(binding.rowFakta, R.drawable.ic_star_fill, "Fakta Menarik", fakta, "#FFB300")
+        isiBaris(binding.rowKonservasi, R.drawable.ic_shield, "Status Konservasi", konservasi)
 
         // Tombol kembali
-        findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
-
-        // Favorit
-        btnFavorit = findViewById(R.id.btnFavorit)
-        btnHati = findViewById(R.id.btnHati)
+        binding.btnBack.setOnClickListener { finish() }
 
         // READ: cek di database apakah biota ini sudah difavoritkan
         lifecycleScope.launch {
@@ -91,21 +85,19 @@ class DetailActivity : AppCompatActivity() {
             perbaruiTampilanFavorit()
         }
 
-        btnFavorit.setOnClickListener { toggleFavorit() }
-        btnHati.setOnClickListener { toggleFavorit() }
+        binding.btnFavorit.setOnClickListener { toggleFavorit() }
+        binding.btnHati.setOnClickListener { toggleFavorit() }
     }
 
     /** Mengisi satu baris informasi (ikon + judul + isi). */
     private fun isiBaris(
-        rowId: Int, ikon: Int, judul: String, isi: String, warnaIkon: String = "#0A84C6"
+        baris: ItemInfoDetailBinding, ikon: Int, judul: String, isi: String,
+        warnaIkon: String = "#0A84C6"
     ) {
-        val row = findViewById<View>(rowId)
-        row.findViewById<ImageView>(R.id.imgIkon).apply {
-            setImageResource(ikon)
-            setColorFilter(Color.parseColor(warnaIkon))
-        }
-        row.findViewById<TextView>(R.id.tvJudul).text = judul
-        row.findViewById<TextView>(R.id.tvIsi).text = isi
+        baris.imgIkon.setImageResource(ikon)
+        baris.imgIkon.setColorFilter(Color.parseColor(warnaIkon))
+        baris.tvJudul.text = judul
+        baris.tvIsi.text = isi
     }
 
     // ---------- Favorit (disimpan di database Room) ----------
@@ -131,11 +123,11 @@ class DetailActivity : AppCompatActivity() {
 
     private fun perbaruiTampilanFavorit() {
         if (sedangFavorit) {
-            btnFavorit.text = "Hapus dari Favorit"
-            btnHati.setImageResource(R.drawable.ic_heart_fill)
+            binding.btnFavorit.text = "Hapus dari Favorit"
+            binding.btnHati.setImageResource(R.drawable.ic_heart_fill)
         } else {
-            btnFavorit.text = "Tambahkan ke Favorit"
-            btnHati.setImageResource(R.drawable.ic_heart_outline)
+            binding.btnFavorit.text = "Tambahkan ke Favorit"
+            binding.btnHati.setImageResource(R.drawable.ic_heart_outline)
         }
     }
 }

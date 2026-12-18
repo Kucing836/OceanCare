@@ -8,11 +8,11 @@ import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.Kuis.KuisProgress
-import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.FragmentRiwayatKuisBinding
+import com.example.anugrahghani_3tic.databinding.ItemRiwayatKuisBinding
 
 /** Satu baris riwayat: level yang sudah diselesaikan dan bintangnya. */
 data class RiwayatKuis(val level: Int, val bintang: Int)
@@ -20,22 +20,17 @@ data class RiwayatKuis(val level: Int, val bintang: Int)
 class RiwayatAdapter(private var data: List<RiwayatKuis>) :
     RecyclerView.Adapter<RiwayatAdapter.VH>() {
 
-    class VH(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val nomor: TextView = itemView.findViewById(R.id.tvNomor)
-        val level: TextView = itemView.findViewById(R.id.tvLevel)
-        val bintang: TextView = itemView.findViewById(R.id.tvBintang)
-    }
+    class VH(val binding: ItemRiwayatKuisBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_riwayat_kuis, parent, false)
-        return VH(view)
+        val binding = ItemRiwayatKuisBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return VH(binding)
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = data[position]
-        holder.nomor.text = item.level.toString()
-        holder.level.text = "Level ${item.level}"
+        holder.binding.tvNomor.text = item.level.toString()
+        holder.binding.tvLevel.text = "Level ${item.level}"
 
         // Bintang yang diraih berwarna kuning, sisanya abu kebiruan
         val teks = SpannableString("★★★")
@@ -48,7 +43,7 @@ class RiwayatAdapter(private var data: List<RiwayatKuis>) :
             ForegroundColorSpan(Color.parseColor("#B9D9E8")), dapat, 3,
             Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
         )
-        holder.bintang.text = teks
+        holder.binding.tvBintang.text = teks
     }
 
     override fun getItemCount(): Int = data.size
@@ -62,21 +57,27 @@ class RiwayatAdapter(private var data: List<RiwayatKuis>) :
 /** Tab 2: riwayat hasil kuis. */
 class RiwayatKuisFragment : Fragment() {
 
+    private var _binding: FragmentRiwayatKuisBinding? = null
+    private val binding get() = _binding!!
+
     private lateinit var adapter: RiwayatAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.fragment_riwayat_kuis, container, false)
+    ): View {
+        _binding = FragmentRiwayatKuisBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         adapter = RiwayatAdapter(emptyList())
-        view.findViewById<RecyclerView>(R.id.rvRiwayat).adapter = adapter
+        binding.rvRiwayat.adapter = adapter
     }
 
     override fun onResume() {
         super.onResume()
-        val view = view ?: return
+        if (_binding == null) return
         val context = requireContext()
 
         // Level yang sudah selesai = semua level sebelum level yang sedang terbuka
@@ -86,20 +87,21 @@ class RiwayatKuisFragment : Fragment() {
         }
         adapter.ganti(riwayat)
 
-        val tvKosong = view.findViewById<TextView>(R.id.tvKosong)
-        val rv = view.findViewById<RecyclerView>(R.id.rvRiwayat)
-        val tvRingkasan = view.findViewById<TextView>(R.id.tvRingkasan)
-
         if (riwayat.isEmpty()) {
-            tvKosong.visibility = View.VISIBLE
-            rv.visibility = View.GONE
-            tvRingkasan.visibility = View.GONE
+            binding.tvKosong.visibility = View.VISIBLE
+            binding.rvRiwayat.visibility = View.GONE
+            binding.tvRingkasan.visibility = View.GONE
         } else {
-            tvKosong.visibility = View.GONE
-            rv.visibility = View.VISIBLE
-            tvRingkasan.visibility = View.VISIBLE
-            tvRingkasan.text =
+            binding.tvKosong.visibility = View.GONE
+            binding.rvRiwayat.visibility = View.VISIBLE
+            binding.tvRingkasan.visibility = View.VISIBLE
+            binding.tvRingkasan.text =
                 "Level selesai: ${riwayat.size}  |  Total bintang: ${riwayat.sumOf { it.bintang }}"
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

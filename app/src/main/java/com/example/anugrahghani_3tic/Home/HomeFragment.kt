@@ -10,12 +10,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.Edukasi.EdukasiFragment
 import com.example.anugrahghani_3tic.Ensiklopedia.BiotaAdapter
 import com.example.anugrahghani_3tic.Ensiklopedia.BiotaData
@@ -24,10 +20,14 @@ import com.example.anugrahghani_3tic.Ensiklopedia.EnsiklopediaFragment
 import com.example.anugrahghani_3tic.Ensiklopedia.gambarRes
 import com.example.anugrahghani_3tic.Kuis.KuisFragment
 import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.FragmentHomeBinding
 import kotlinx.coroutines.launch
 
 
 class HomeFragment : Fragment() {
+
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
 
     // Kumpulan fakta untuk bagian "Tahukah Kamu?"
     private val daftarFakta = listOf(
@@ -45,7 +45,10 @@ class HomeFragment : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.fragment_home, container, false)
+    ): View {
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -53,22 +56,12 @@ class HomeFragment : Fragment() {
         // Muat data biota terbaru dari server agar pencarian memakai data terbaru
         viewLifecycleOwner.lifecycleScope.launch { BiotaData.muatDariApi() }
 
-        // Menu Ensiklopedia
-        view.findViewById<ImageView>(R.id.menuEnsiklopedia).setOnClickListener {
-            pindahKe(EnsiklopediaFragment())
-        }
+        // Menu utama
+        binding.menuEnsiklopedia.setOnClickListener { pindahKe(EnsiklopediaFragment()) }
+        binding.menuEdukasi.setOnClickListener { pindahKe(EdukasiFragment()) }
+        binding.menuKuis.setOnClickListener { pindahKe(KuisFragment()) }
 
-        // Menu Edukasi
-        view.findViewById<ImageView>(R.id.menuEdukasi).setOnClickListener {
-            pindahKe(EdukasiFragment())
-        }
-
-        // Menu Kuis
-        view.findViewById<ImageView>(R.id.menuKuis).setOnClickListener {
-            pindahKe(KuisFragment())
-        }
-
-        pasangPencarian(view)
+        pasangPencarian()
 
         // "Lihat Detail" pada kartu Biota Unggulan -> halaman Detail
         val bukaDetail = View.OnClickListener {
@@ -80,66 +73,58 @@ class HomeFragment : Fragment() {
             }
             startActivity(intent)
         }
-        view.findViewById<TextView>(R.id.btnLihatDetail).setOnClickListener(bukaDetail)
-        view.findViewById<View>(R.id.cardUnggulan).setOnClickListener(bukaDetail)
+        binding.btnLihatDetail.setOnClickListener(bukaDetail)
+        binding.cardUnggulan.setOnClickListener(bukaDetail)
 
         // Tahukah Kamu?: fakta acak, ketuk teksnya untuk ganti fakta
-        val tvFakta = view.findViewById<TextView>(R.id.tvFakta)
-        tvFakta.text = daftarFakta.random()
-        tvFakta.setOnClickListener {
+        binding.tvFakta.text = daftarFakta.random()
+        binding.tvFakta.setOnClickListener {
             var baru = daftarFakta.random()
-            while (baru == tvFakta.text.toString()) baru = daftarFakta.random()
-            tvFakta.text = baru
+            while (baru == binding.tvFakta.text.toString()) baru = daftarFakta.random()
+            binding.tvFakta.text = baru
         }
 
         // Nama pengguna dari data register
         val pref = requireContext().getSharedPreferences("oceancare_user", Context.MODE_PRIVATE)
         val nama = pref.getString("nama", "User")
-        view.findViewById<TextView>(R.id.tvGreeting).text = "Halo, $nama!"
+        binding.tvGreeting.text = "Halo, $nama!"
     }
 
     /**
      * Pencarian langsung: begitu pengguna mengetik, kartu biota yang cocok
      * (mis. "penyu") tampil di Home menggantikan isi Home. Kolom dikosongkan -> Home kembali.
      */
-    private fun pasangPencarian(view: View) {
-        val edtSearch = view.findViewById<EditText>(R.id.edtSearch)
-        val layoutKonten = view.findViewById<View>(R.id.layoutKonten)
-        val layoutHasil = view.findViewById<View>(R.id.layoutHasil)
-        val tvJudulHasil = view.findViewById<TextView>(R.id.tvJudulHasil)
-        val tvHasilKosong = view.findViewById<TextView>(R.id.tvHasilKosong)
-        val rvHasil = view.findViewById<RecyclerView>(R.id.rvHasilCari)
-
+    private fun pasangPencarian() {
         val adapterHasil = BiotaAdapter(emptyList()) { biota -> bukaDetailBiota(biota) }
-        rvHasil.adapter = adapterHasil
+        binding.rvHasilCari.adapter = adapterHasil
 
-        edtSearch.addTextChangedListener(object : TextWatcher {
+        binding.edtSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
 
             override fun afterTextChanged(s: Editable?) {
                 val kata = s.toString().trim()
                 if (kata.isEmpty()) {
-                    layoutHasil.visibility = View.GONE
-                    layoutKonten.visibility = View.VISIBLE
+                    binding.layoutHasil.visibility = View.GONE
+                    binding.layoutKonten.visibility = View.VISIBLE
                     return
                 }
 
                 val hasil = BiotaData.cari(kata)
                 adapterHasil.ganti(hasil)
-                tvJudulHasil.text = "${hasil.size} hasil untuk \"$kata\""
-                tvHasilKosong.visibility = if (hasil.isEmpty()) View.VISIBLE else View.GONE
-                rvHasil.visibility = if (hasil.isEmpty()) View.GONE else View.VISIBLE
+                binding.tvJudulHasil.text = "${hasil.size} hasil untuk \"$kata\""
+                binding.tvHasilKosong.visibility = if (hasil.isEmpty()) View.VISIBLE else View.GONE
+                binding.rvHasilCari.visibility = if (hasil.isEmpty()) View.GONE else View.VISIBLE
 
-                layoutKonten.visibility = View.GONE
-                layoutHasil.visibility = View.VISIBLE
+                binding.layoutKonten.visibility = View.GONE
+                binding.layoutHasil.visibility = View.VISIBLE
             }
         })
 
         // Tombol cari di keyboard hanya menyembunyikan keyboard, hasil sudah tampil
-        edtSearch.setOnEditorActionListener { _, actionId, _ ->
+        binding.edtSearch.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                sembunyikanKeyboard(edtSearch)
+                sembunyikanKeyboard(binding.edtSearch)
                 true
             } else {
                 false
@@ -172,5 +157,10 @@ class HomeFragment : Fragment() {
     private fun sembunyikanKeyboard(view: View) {
         val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.hideSoftInputFromWindow(view.windowToken, 0)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

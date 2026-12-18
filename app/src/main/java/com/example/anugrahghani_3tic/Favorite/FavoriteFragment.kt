@@ -5,14 +5,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.Database.AppDatabase
 import com.example.anugrahghani_3tic.Database.FavoritEntity
 import com.example.anugrahghani_3tic.Home.DetailActivity
 import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.FragmentFavoritBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -20,21 +19,22 @@ import kotlinx.coroutines.withContext
 /** Halaman Favorit: data dibaca dari database Room. */
 class FavoriteFragment : Fragment() {
 
-    private lateinit var rvFavorit: RecyclerView
-    private lateinit var tvKosong: TextView
+    private var _binding: FragmentFavoritBinding? = null
+    private val binding get() = _binding!!
+
     private lateinit var adapter: FavoriteAdapter
 
     private val dao by lazy { AppDatabase.getInstance(requireContext()).favoritDao() }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View = inflater.inflate(R.layout.fragment_favorite, container, false)
+    ): View {
+        _binding = FragmentFavoritBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        rvFavorit = view.findViewById(R.id.rvFavorit)
-        tvKosong = view.findViewById(R.id.tvKosong)
 
         adapter = FavoriteAdapter(
             data = emptyList(),
@@ -47,7 +47,7 @@ class FavoriteFragment : Fragment() {
                 }
             }
         )
-        rvFavorit.adapter = adapter
+        binding.rvFavorit.adapter = adapter
     }
 
     override fun onResume() {
@@ -64,8 +64,8 @@ class FavoriteFragment : Fragment() {
             adapter.ganti(daftar)
 
             val kosong = daftar.isEmpty()
-            tvKosong.visibility = if (kosong) View.VISIBLE else View.GONE
-            rvFavorit.visibility = if (kosong) View.GONE else View.VISIBLE
+            binding.tvKosong.visibility = if (kosong) View.VISIBLE else View.GONE
+            binding.rvFavorit.visibility = if (kosong) View.GONE else View.VISIBLE
         }
     }
 
@@ -84,5 +84,10 @@ class FavoriteFragment : Fragment() {
             putExtra("gambar", biota.gambar)
         }
         startActivity(intent)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
