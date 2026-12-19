@@ -11,15 +11,16 @@ import com.example.anugrahghani_3tic.Database.AppDatabase
 import com.example.anugrahghani_3tic.Database.FavoritEntity
 import com.example.anugrahghani_3tic.Home.DetailActivity
 import com.example.anugrahghani_3tic.R
-import com.example.anugrahghani_3tic.databinding.FragmentFavoritBinding
+import com.example.anugrahghani_3tic.databinding.FragmentFavoriteBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.collections.emptyList
 
 /** Halaman Favorit: data dibaca dari database Room. */
 class FavoriteFragment : Fragment() {
 
-    private var _binding: FragmentFavoritBinding? = null
+    private var _binding: FragmentFavoriteBinding? = null
     private val binding get() = _binding!!
 
     private lateinit var adapter: FavoriteAdapter
@@ -29,7 +30,7 @@ class FavoriteFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentFavoritBinding.inflate(inflater, container, false)
+        _binding = FragmentFavoriteBinding.inflate(inflater, container, false)
         return binding.root
     }
 

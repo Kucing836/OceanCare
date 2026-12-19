@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.example.anugrahghani_3tic.Login_Activity
+import com.example.anugrahghani_3tic.MainActivity
 import com.example.anugrahghani_3tic.R
 import com.example.anugrahghani_3tic.databinding.ActivityTutorialBinding
 
@@ -33,6 +34,14 @@ class TutorialActivity : AppCompatActivity() {
 
         // Jika tutorial sudah pernah dilihat dan tidak diminta tampil terus, langsung ke Login
         val pref = getSharedPreferences("app_pref", MODE_PRIVATE)
+
+        // Sudah login sebelumnya -> lewati tutorial dan login, langsung ke Home
+        if (pref.getBoolean("sudah_login", false)) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+
         if (!TAMPILKAN_SELALU && pref.getBoolean("tutorial_selesai", false)) {
             keLogin()
             return

@@ -12,6 +12,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import com.example.anugrahghani_3tic.Database.AppDatabase
 import com.example.anugrahghani_3tic.Edukasi.EdukasiFragment
 import com.example.anugrahghani_3tic.Ensiklopedia.BiotaAdapter
 import com.example.anugrahghani_3tic.Ensiklopedia.BiotaData
@@ -21,13 +22,17 @@ import com.example.anugrahghani_3tic.Ensiklopedia.gambarRes
 import com.example.anugrahghani_3tic.Kuis.KuisFragment
 import com.example.anugrahghani_3tic.R
 import com.example.anugrahghani_3tic.databinding.FragmentHomeBinding
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+
+    private lateinit var adapterFavorit: BiotaFavoriteAdapter
 
     // Kumpulan fakta untuk bagian "Tahukah Kamu?"
     private val daftarFakta = listOf(
@@ -63,6 +68,20 @@ class HomeFragment : Fragment() {
 
         pasangPencarian()
 
+        // Biota Favorite: daftar horizontal, isinya dimuat dari Room di onResume()
+        adapterFavorit = BiotaFavoriteAdapter(emptyList()) { fav ->
+            val lengkap = BiotaData.semua.find { it.nama == fav.nama }
+            if (lengkap != null) {
+                bukaDetailBiota(lengkap)
+            } else {
+                startActivity(Intent(requireContext(), DetailActivity::class.java).apply {
+                    putExtra("nama", fav.nama)
+                    putExtra("gambar", fav.gambar)
+                })
+            }
+        }
+        binding.rvFavorit.adapter = adapterFavorit
+
         // "Lihat Detail" pada kartu Biota Unggulan -> halaman Detail
         val bukaDetail = View.OnClickListener {
             val intent = Intent(requireContext(), DetailActivity::class.java).apply {
@@ -88,6 +107,30 @@ class HomeFragment : Fragment() {
         val pref = requireContext().getSharedPreferences("oceancare_user", Context.MODE_PRIVATE)
         val nama = pref.getString("nama", "User")
         binding.tvGreeting.text = "Halo, $nama!"
+    }
+
+    // Dimuat ulang setiap Home tampil, supaya favorit yang baru ditambah/dihapus langsung terlihat
+    override fun onResume() {
+        super.onResume()
+        muatFavorit()
+    }
+
+    private fun muatFavorit() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val dao = AppDatabase.getInstance(requireContext()).favoritDao()
+            val hasil = withContext(Dispatchers.IO) { dao.semua() }
+            if (_binding == null) return@launch
+
+            val daftar = hasil.map { f ->
+                val id = resources.getIdentifier(f.fotoNama, "drawable", requireContext().packageName)
+                BiotaFavorite(f.nama, if (id != 0) id else R.drawable.img_biota_unggulan)
+            }
+            adapterFavorit.ganti(daftar)
+
+            val kosong = daftar.isEmpty()
+            binding.rvFavorit.visibility = if (kosong) View.GONE else View.VISIBLE
+            binding.tvKosongFavorit.visibility = if (kosong) View.VISIBLE else View.GONE
+        }
     }
 
     /**

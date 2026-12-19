@@ -5,3 +5,7 @@ data class Biota(
     val nama: String,
     val deskripsi: String
 )
+data class BiotaFavorit(
+    val nama: String,
+    val gambar: Int
+)

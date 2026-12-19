@@ -8,14 +8,14 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.anugrahghani_3tic.R
 
-
 data class BiotaFavorite(
     val nama: String,
     val gambar: Int
 )
 
 class BiotaFavoriteAdapter(
-    private val daftarBiota: List<BiotaFavorite>
+    private var daftarBiota: List<BiotaFavorite>,
+    private val onClick: (BiotaFavorite) -> Unit = {}
 ) : RecyclerView.Adapter<BiotaFavoriteAdapter.BiotaViewHolder>() {
 
     class BiotaViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -35,9 +35,13 @@ class BiotaFavoriteAdapter(
 
         holder.imgBiota.setImageResource(biota.gambar)
         holder.tvNamaBiota.text = biota.nama
+        holder.itemView.setOnClickListener { onClick(biota) }
     }
 
-    override fun getItemCount(): Int {
-        return daftarBiota.size
+    override fun getItemCount(): Int = daftarBiota.size
+
+    fun ganti(dataBaru: List<BiotaFavorite>) {
+        daftarBiota = dataBaru
+        notifyDataSetChanged()
     }
 }

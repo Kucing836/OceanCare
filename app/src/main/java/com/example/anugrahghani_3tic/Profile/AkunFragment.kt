@@ -77,6 +77,9 @@ class AkunFragment : Fragment() {
                 // Data akun ("oceancare_user") tidak dihapus agar bisa login lagi
                 requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
                     .edit().clear().apply()
+                // Hapus sesi login supaya berikutnya diminta login lagi
+                requireContext().getSharedPreferences("app_pref", Context.MODE_PRIVATE)
+                    .edit().putBoolean("sudah_login", false).apply()
                 dialog.dismiss()
                 val intent = Intent(requireContext(), Login_Activity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

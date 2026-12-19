@@ -5,12 +5,9 @@ import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.databinding.ItemLevelKuisBinding
 
 /** Satu kotak level pada halaman Kuis. */
 data class LevelKuis(
@@ -57,25 +54,20 @@ class LevelAdapter(
     private val onClick: (LevelKuis) -> Unit
 ) : RecyclerView.Adapter<LevelAdapter.VH>() {
 
-    class VH(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val nomor: TextView = itemView.findViewById(R.id.tvNomorLevel)
-        val gembok: ImageView = itemView.findViewById(R.id.imgGembok)
-        val bintang: TextView = itemView.findViewById(R.id.tvBintang)
-    }
+    class VH(val binding: ItemLevelKuisBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_level_kuis, parent, false)
-        return VH(view)
+        val binding = ItemLevelKuisBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return VH(binding)
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val level = data[position]
 
         if (level.terbuka) {
-            holder.gembok.visibility = View.GONE
-            holder.nomor.visibility = View.VISIBLE
-            holder.nomor.text = level.nomor.toString()
+            holder.binding.imgGembok.visibility = android.view.View.GONE
+            holder.binding.tvNomorLevel.visibility = android.view.View.VISIBLE
+            holder.binding.tvNomorLevel.text = level.nomor.toString()
 
             // Bintang: yang didapat kuning, sisanya abu kebiruan
             val teks = SpannableString("★★★")
@@ -87,12 +79,12 @@ class LevelAdapter(
                 ForegroundColorSpan(Color.parseColor("#B9D9E8")),
                 level.bintang.coerceIn(0, 3), 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             )
-            holder.bintang.text = teks
-            holder.bintang.visibility = View.VISIBLE
+            holder.binding.tvBintang.text = teks
+            holder.binding.tvBintang.visibility = android.view.View.VISIBLE
         } else {
-            holder.nomor.visibility = View.GONE
-            holder.gembok.visibility = View.VISIBLE
-            holder.bintang.visibility = View.INVISIBLE
+            holder.binding.tvNomorLevel.visibility = android.view.View.GONE
+            holder.binding.imgGembok.visibility = android.view.View.VISIBLE
+            holder.binding.tvBintang.visibility = android.view.View.INVISIBLE
         }
 
         holder.itemView.setOnClickListener { onClick(level) }
