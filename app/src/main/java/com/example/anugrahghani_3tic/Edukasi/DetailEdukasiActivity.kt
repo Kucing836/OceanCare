@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.Util.muatFoto
 import com.example.anugrahghani_3tic.databinding.ActivityDetailEdukasiBinding
 
 /** Halaman isi lengkap satu artikel edukasi. */
@@ -23,7 +24,7 @@ class DetailEdukasiActivity : AppCompatActivity() {
         val isi = intent.getStringExtra("isi") ?: ""
         val gambar = intent.getIntExtra("gambar", R.drawable.img_biota_unggulan)
 
-        binding.imgArtikel.setImageResource(gambar)
+        binding.imgArtikel.muatFoto(intent.getStringExtra("gambarUrl"), gambar)
         binding.tvJudulArtikel.text = judul
         binding.tvKategoriArtikel.text = kategori
         binding.tvRingkasArtikel.text = ringkas

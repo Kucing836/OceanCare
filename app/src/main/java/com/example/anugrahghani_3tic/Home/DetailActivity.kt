@@ -10,6 +10,7 @@ import com.example.anugrahghani_3tic.Database.AppDatabase
 import com.example.anugrahghani_3tic.Database.FavoritEntity
 import com.example.anugrahghani_3tic.Ensiklopedia.BiotaData
 import com.example.anugrahghani_3tic.R
+import com.example.anugrahghani_3tic.Util.muatFoto
 import com.example.anugrahghani_3tic.databinding.ActivityDetailBinding
 import com.example.anugrahghani_3tic.databinding.ItemInfoDetailBinding
 import kotlinx.coroutines.Dispatchers
@@ -65,7 +66,7 @@ class DetailActivity : AppCompatActivity() {
         )
 
         // Isi tampilan
-        binding.imgBiota.setImageResource(gambar)
+        binding.imgBiota.muatFoto(biotaLengkap?.fotoNama, gambar)
         binding.tvNama.text = namaBiota
         binding.tvLatin.text = latin
         binding.tvStatusBadge.text = status
@@ -79,6 +80,7 @@ class DetailActivity : AppCompatActivity() {
         // Tombol kembali
         binding.btnBack.setOnClickListener { finish() }
 
+        // Favorit
         // READ: cek di database apakah biota ini sudah difavoritkan
         lifecycleScope.launch {
             sedangFavorit = withContext(Dispatchers.IO) { dao.cari(namaBiota) != null }

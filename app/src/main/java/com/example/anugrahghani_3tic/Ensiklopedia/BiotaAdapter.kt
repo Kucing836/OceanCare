@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.anugrahghani_3tic.Util.muatFoto
 import com.example.anugrahghani_3tic.databinding.ItemBiotaBinding
 
 /** Adapter RecyclerView untuk daftar biota laut. */
@@ -24,7 +25,7 @@ class BiotaAdapter(
         val item = data[position]
         val b = holder.binding
 
-        b.imgBiota.setImageResource(item.gambarRes(holder.itemView.context))
+        b.imgBiota.muatFoto(item.fotoNama, item.gambarRes(holder.itemView.context))
         b.tvNamaBiota.text = item.nama
         b.tvLatinBiota.text = item.latin
         b.tvStatusBiota.text = item.status

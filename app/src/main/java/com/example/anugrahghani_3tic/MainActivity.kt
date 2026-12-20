@@ -1,10 +1,7 @@
 package com.example.anugrahghani_3tic
 
-import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -12,6 +9,8 @@ import androidx.fragment.app.Fragment
 import com.example.anugrahghani_3tic.Home.HomeFragment // sesuaikan jika HomeFragment ada di package lain
 import com.example.anugrahghani_3tic.Favorite.FavoriteFragment
 import com.example.anugrahghani_3tic.Profile.ProfileFragment
+import com.example.anugrahghani_3tic.Tambah.TambahFragment
+import com.example.anugrahghani_3tic.Web.WebViewFragment
 import com.example.anugrahghani_3tic.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -59,7 +58,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.navTambah.setOnClickListener {
-            Toast.makeText(this, "Tambah (segera dibuat)", Toast.LENGTH_SHORT).show()
+            tampilkanFragment(TambahFragment())
         }
 
         binding.navProfil.setOnClickListener {
@@ -67,23 +66,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.navPengaturan.setOnClickListener {
-            // Sementara: ikon pengaturan menampilkan dialog logout
-            tampilkanDialogLogout()
+            // Ikon paling kanan: halaman WebView (info pelestarian laut)
+            tampilkanFragment(WebViewFragment())
         }
-    }
-
-    private fun tampilkanDialogLogout() {
-        AlertDialog.Builder(this)
-            .setTitle("Logout")
-            .setMessage("Apakah Anda yakin ingin keluar?")
-            .setPositiveButton("Ya") { dialog, _ ->
-                // Catatan: JANGAN hapus data akun ("oceancare_user"), nanti tidak bisa login lagi.
-                getSharedPreferences("user_pref", MODE_PRIVATE).edit().clear().apply()
-                dialog.dismiss()
-                startActivity(Intent(this, Login_Activity::class.java))
-                finish()
-            }
-            .setNegativeButton("Batal") { dialog, _ -> dialog.dismiss() }
-            .show()
     }
 }

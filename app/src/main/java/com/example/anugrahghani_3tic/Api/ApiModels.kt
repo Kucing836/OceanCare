@@ -52,6 +52,7 @@ fun EdukasiDto.keArtikel(context: Context): ArtikelEdukasi {
         ringkas = ringkas ?: "",
         kategori = kategori ?: "",
         gambar = gambar,
-        isi = isi ?: ""
+        isi = isi ?: "",
+        gambarUrl = gambarNama?.takeIf { it.startsWith("http") }
     )
 }

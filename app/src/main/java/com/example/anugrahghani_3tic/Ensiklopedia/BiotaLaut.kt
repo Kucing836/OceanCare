@@ -22,9 +22,9 @@ data class BiotaLaut(
 }
 
 /**
- * Mengambil foto biota dari res/drawable berdasarkan nama file-nya.
- * Jika file fotonya belum ditambahkan, dipakai foto sementara (penyu)
- * sehingga aplikasi tidak error.
+- Mengambil foto biota dari res/drawable berdasarkan nama file-nya.
+- Jika file fotonya belum ditambahkan, dipakai foto sementara (penyu)
+- sehingga aplikasi tidak error.
  */
 fun BiotaLaut.gambarRes(context: Context): Int {
     val id = context.resources.getIdentifier(fotoNama, "drawable", context.packageName)
@@ -195,11 +195,10 @@ object BiotaData {
 
     /** Data yang sedang dipakai aplikasi. Awalnya data lokal, lalu diganti data dari Supabase. */
     var semua: List<BiotaLaut> = dataLokal
-        private set
 
     /**
-     * Mengambil seluruh biota dari Supabase lewat REST API (GET /rest/v1/biota).
-     * Mengembalikan true jika berhasil. Jika gagal (offline), data lokal tetap dipakai.
+    - Mengambil seluruh biota dari Supabase lewat REST API (GET /rest/v1/biota).
+    - Mengembalikan true jika berhasil. Jika gagal (offline), data lokal tetap dipakai.
      */
     suspend fun muatDariApi(): Boolean {
         return try {

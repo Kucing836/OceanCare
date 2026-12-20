@@ -3,6 +3,7 @@ package com.example.anugrahghani_3tic.Edukasi
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.anugrahghani_3tic.Util.muatFoto
 import com.example.anugrahghani_3tic.databinding.ItemEdukasiBinding
 
 /** Satu artikel edukasi. */
@@ -11,7 +12,8 @@ data class ArtikelEdukasi(
     val ringkas: String,
     val kategori: String,   // "Laut", "Konservasi", "Lingkungan", atau "Aksi Iklim"
     val gambar: Int,
-    val isi: String = ""    // isi lengkap artikel (dipakai di halaman detail)
+    val isi: String = "",   // isi lengkap artikel (dipakai di halaman detail)
+    val gambarUrl: String? = null   // alamat foto di Supabase Storage (jika ada)
 )
 
 class EdukasiAdapter(
@@ -28,7 +30,7 @@ class EdukasiAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = data[position]
-        holder.binding.imgEdukasi.setImageResource(item.gambar)
+        holder.binding.imgEdukasi.muatFoto(item.gambarUrl, item.gambar)
         holder.binding.tvJudulEdukasi.text = item.judul
         holder.binding.tvRingkasEdukasi.text = item.ringkas
         holder.itemView.setOnClickListener { onClick(item) }
