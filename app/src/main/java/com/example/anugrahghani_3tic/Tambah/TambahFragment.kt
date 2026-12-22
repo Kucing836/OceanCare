@@ -16,12 +16,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.anugrahghani_3tic.Api.ApiClient
 import com.example.anugrahghani_3tic.Api.BiotaDto
-import com.example.anugrahghani_3tic.Api.EdukasiDto
-import com.example.anugrahghani_3tic.Api.SupabaseConfig
+import com.example.anugrahghani_3tic.Api.SupabaseUrl
 import com.example.anugrahghani_3tic.Api.keBiotaLaut
 import com.example.anugrahghani_3tic.Ensiklopedia.BiotaData
 import com.example.anugrahghani_3tic.databinding.FragmentTambahBinding
-import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -31,10 +29,10 @@ import retrofit2.Response
 import java.io.ByteArrayOutputStream
 
 /** Dilempar jika foto gagal diunggah ke Supabase Storage. */
-class GagalUnggah(val kode: Int) : Exception("Unggah foto gagal ($kode)")
+class GagalUnggah(val kode: Int, val alasan: String) : Exception("Unggah foto gagal ($kode)")
 
 /**
- * Halaman "Tambah Data": form untuk menambah biota atau artikel edukasi baru.
+ * Halaman "Tambah Biota": form untuk menambah biota baru ke Ensiklopedia.
  * Data dikirim ke Supabase lewat REST API (POST).
  */
 class TambahFragment : Fragment() {
@@ -46,25 +44,15 @@ class TambahFragment : Fragment() {
         "Least Concern", "Near Threatened", "Vulnerable",
         "Endangered", "Critically Endangered", "Data Deficient"
     )
-    private val kategoriEdukasi = listOf("Laut", "Konservasi", "Lingkungan", "Aksi Iklim")
 
     // Foto yang dipilih dari galeri (belum diunggah sampai tombol Simpan ditekan)
     private var uriFotoBiota: Uri? = null
-    private var uriFotoEdukasi: Uri? = null
 
     private val pilihFotoBiota =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             if (uri != null) {
                 uriFotoBiota = uri
                 _binding?.imgPreviewBiota?.setImageURI(uri)
-            }
-        }
-
-    private val pilihFotoEdukasi =
-        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-            if (uri != null) {
-                uriFotoEdukasi = uri
-                _binding?.imgPreviewEdukasi?.setImageURI(uri)
             }
         }
 
@@ -83,25 +71,11 @@ class TambahFragment : Fragment() {
 
         isiSpinner(binding.spKategoriBiota, kategoriBiota)
         isiSpinner(binding.spStatus, statusBiota)
-        isiSpinner(binding.spKategoriEdukasi, kategoriEdukasi)
-
-        // Tab Biota / Edukasi menukar form yang tampil
-        binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
-            override fun onTabSelected(tab: TabLayout.Tab) {
-                val biota = tab.position == 0
-                binding.formBiota.visibility = if (biota) View.VISIBLE else View.GONE
-                binding.formEdukasi.visibility = if (biota) View.GONE else View.VISIBLE
-            }
-            override fun onTabUnselected(tab: TabLayout.Tab) {}
-            override fun onTabReselected(tab: TabLayout.Tab) {}
-        })
 
         val hanyaGambar = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
         binding.btnPilihFotoBiota.setOnClickListener { pilihFotoBiota.launch(hanyaGambar) }
-        binding.btnPilihFotoEdukasi.setOnClickListener { pilihFotoEdukasi.launch(hanyaGambar) }
 
         binding.btnSimpanBiota.setOnClickListener { simpanBiota() }
-        binding.btnSimpanEdukasi.setOnClickListener { simpanEdukasi() }
     }
 
     private fun isiSpinner(spinner: Spinner, data: List<String>) {
@@ -149,48 +123,21 @@ class TambahFragment : Fragment() {
         }
     }
 
-    // ---------------- Edukasi ----------------
-
-    private fun simpanEdukasi() {
-        val judul = binding.edtJudul.text.toString().trim()
-        val ringkas = binding.edtRingkas.text.toString().trim()
-
-        if (judul.isEmpty()) { binding.edtJudul.error = "Judul wajib diisi"; return }
-        if (ringkas.isEmpty()) { binding.edtRingkas.error = "Ringkasan wajib diisi"; return }
-
-        val dto = EdukasiDto(
-            judul = judul,
-            ringkas = ringkas,
-            kategori = binding.spKategoriEdukasi.selectedItem.toString(),
-            isi = binding.edtIsi.text.toString().trim().ifEmpty { null }
-        )
-
-        kirim(binding.btnSimpanEdukasi, "Artikel berhasil ditambahkan") {
-            val lengkap = uriFotoEdukasi?.let { dto.copy(gambarNama = unggahFoto(it, "edukasi")) } ?: dto
-            val respons = ApiClient.api.tambahEdukasi(lengkap)
-            if (respons.isSuccessful) {
-                uriFotoEdukasi = null
-                _binding?.let {
-                    it.edtJudul.text?.clear(); it.edtRingkas.text?.clear()
-                    it.edtIsi.text?.clear()
-                    it.imgPreviewEdukasi.setImageResource(android.R.drawable.ic_menu_gallery)
-                }
-            }
-            respons
-        }
-    }
-
     // ---------------- Foto ----------------
 
     /** Mengecilkan foto, mengunggahnya ke bucket "foto", lalu mengembalikan alamat URL publiknya. */
     private suspend fun unggahFoto(uri: Uri, awalan: String): String = withContext(Dispatchers.IO) {
         val bytes = kompres(uri)
         val nama = "${awalan}_${System.currentTimeMillis()}.jpg"
-        val dasar = SupabaseConfig.SUPABASE_URL.trimEnd('/')
+        val dasar = SupabaseUrl.dasar
 
         val badan = bytes.toRequestBody("image/jpeg".toMediaType())
         val respons = ApiClient.api.unggahFoto("$dasar/storage/v1/object/foto/$nama", badan)
-        if (!respons.isSuccessful) throw GagalUnggah(respons.code())
+        if (!respons.isSuccessful) {
+            // Ambil alasan dari server (mis. "Bucket not found") agar penyebabnya jelas
+            val alasan = try { respons.errorBody()?.string().orEmpty() } catch (e: Exception) { "" }
+            throw GagalUnggah(respons.code(), alasan.take(200))
+        }
 
         "$dasar/storage/v1/object/public/foto/$nama"
     }
@@ -225,12 +172,13 @@ class TambahFragment : Fragment() {
                 val respons = permintaan()
                 when {
                     respons.isSuccessful -> pesanSukses
+                    respons.code() == 409 -> "Data dengan nama/judul yang sama sudah ada."
                     respons.code() == 401 || respons.code() == 403 ->
                         "Ditolak server (${respons.code()}). Jalankan supabase_tambah_data.sql di Supabase."
                     else -> "Gagal menyimpan (kode ${respons.code()})"
                 }
             } catch (e: GagalUnggah) {
-                "Foto ditolak server (${e.kode}). Jalankan supabase_tambah_data.sql lalu coba lagi."
+                "Foto ditolak server (${e.kode}): ${e.alasan}"
             } catch (e: Exception) {
                 "Tidak dapat terhubung ke server. Periksa internet."
             }

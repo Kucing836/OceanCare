@@ -13,17 +13,21 @@ object ApiClient {
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .addInterceptor { chain ->
-            val permintaan = chain.request().newBuilder()
-                .addHeader("apikey", SupabaseConfig.SUPABASE_ANON_KEY)
+            val kunci = SupabaseConfig.SUPABASE_ANON_KEY
+            val builder = chain.request().newBuilder()
+                .addHeader("apikey", kunci)
                 .addHeader("Accept", "application/json")
-                .build()
+            // Kunci anon lama berbentuk JWT ("eyJ...") dan juga harus dikirim sebagai Bearer
+            // (dibutuhkan Supabase Storage). Kunci publishable baru ("sb_publishable_...") cukup di apikey.
+            if (kunci.startsWith("eyJ")) builder.addHeader("Authorization", "Bearer $kunci")
+            val permintaan = builder.build()
             chain.proceed(permintaan)
         }
         .build()
 
     val api: SupabaseApi by lazy {
         Retrofit.Builder()
-            .baseUrl(SupabaseConfig.SUPABASE_URL.trimEnd('/') + "/rest/v1/")
+            .baseUrl(SupabaseUrl.dasar + "/rest/v1/")
             .client(httpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
